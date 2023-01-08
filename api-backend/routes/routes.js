@@ -1,11 +1,14 @@
 module.exports = app => {
     const questionnaire = require("../controllers/questionnaire.js");
-  
+    const questions = require("../controllers/questions.js");
+
     var router = require("express").Router();
   
     // add new student
     router.post("/", questionnaire.create);
-  
+    router.post("/", questions.create);
+
+
     // view all students
     //router.get("/", students.findAll);
   
