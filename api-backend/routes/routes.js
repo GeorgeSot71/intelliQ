@@ -1,0 +1,22 @@
+module.exports = app => {
+    const questionnaire = require("../controllers/questionnaire.js");
+  
+    var router = require("express").Router();
+  
+    // add new student
+    router.post("/", questionnaire.create);
+  
+    // view all students
+    //router.get("/", students.findAll);
+  
+    // view a student
+    //router.get("/:id", students.findOne);
+  
+    // update student
+    //router.put("/:id", students.update);
+  
+    // remove a student with id
+    //router.delete("/:id", students.delete);
+  
+    app.use('/intelliQ', router);
+  };
