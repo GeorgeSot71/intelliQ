@@ -4,14 +4,13 @@ module.exports = (sequelize, Sequelize) => {
      
       questionnaireID: {
         type: Sequelize.STRING,
-        //type: Sequelize.INTEGER,
-        //autoIncrement: true,
         allowNull: false,
         primaryKey: true
       },
 
       questionnaireTitle:{
         type:Sequelize.STRING
+        allowNull: false,
       }
     },
 

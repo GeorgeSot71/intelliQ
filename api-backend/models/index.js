@@ -21,5 +21,7 @@ db.sequelize = sequelizeInstance;
 
 db.questionnare = require("./questionnaire.js")(sequelizeInstance, Sequelize);
 db.questions = require("./questions.js")(sequelizeInstance, Sequelize);
+db.options = require("./options.js")(sequelizeInstance, Sequelize);
+db.chosen = require("./chosen.js")(sequelizeInstance, Sequelize);
 
 module.exports = db;

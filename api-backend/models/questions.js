@@ -4,24 +4,25 @@ module.exports = (sequelize, Sequelize) => {
       
       qID: {
         type: Sequelize.STRING,
-        //type: Sequelize.INTEGER,
-        //autoIncrement: true,
-        primaryKey: true
+        primaryKey: true,
+        allowNull: false,
       },
 
       qtext:{
-        type:Sequelize.STRING
+        type:Sequelize.STRING,
+        allowNull: false,
       },
 
       questionnaireID: {
         type: Sequelize.STRING,
-        //allowNull: false,
+        allowNull: false,
         references: {
           model: 'questionnaires',
           key: 'questionnaireID'
         }
       }
     },
+    
     {
       timestamps: false,
     });

@@ -13,7 +13,7 @@ exports.create = (req, res) => {
     
   // Create a questionnaire
   const questionnaire = {
-    questionnaireID: req.body.questionnaireID,
+    questionnaireID: req.body.questionnaireID, //auto tha figei
     questionnaireTitle: req.body.questionnaireTitle
   };
 

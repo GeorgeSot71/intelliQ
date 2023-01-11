@@ -11,14 +11,12 @@ exports.create = (req, res) => {
     return;
     }
     
-  // Create a questionnaire
   const questions = {
     qID: req.body.qID,
     qText: req.body.qText,
     questionnaireID: req.body.questionnaireID
   };
 
-  // Save questionnaire in the database
   Questions.create(questions)
     .then(data => {
       res.send(data);
