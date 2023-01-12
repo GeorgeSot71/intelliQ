@@ -9,7 +9,7 @@ module.exports = (sequelize, Sequelize) => {
       },
 
       questionnaireTitle:{
-        type:Sequelize.STRING
+        type:Sequelize.STRING,
         allowNull: false,
       }
     },

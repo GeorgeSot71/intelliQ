@@ -4,7 +4,7 @@ module.exports = (sequelize, Sequelize) => {
       
       optID: {
         type: Sequelize.STRING,
-        primaryKey: true
+        primaryKey: true,
         allowNull: false,
       },
 
