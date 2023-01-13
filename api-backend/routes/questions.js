@@ -3,7 +3,7 @@ const express = require('express');
 const router = require("express").Router();
 
 //create table
-router.post("/", questions.create);
+router.post("/", questionsController.create);
 
 //the rest of the endpoints
 

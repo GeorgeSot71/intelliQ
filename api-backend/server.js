@@ -32,6 +32,16 @@ app.get("/", (req, res) => {
   res.json({ message: "Welcome to Student App - Backend!!!" });
 });
 
+app.use('/questionnaire', questionnaire);
+
+
+
+
+module.exports = app;
+
+
+
+
 // set port, listen for requests
 const PORT = process.env.PORT || 9103;
 app.listen(PORT, () => {
