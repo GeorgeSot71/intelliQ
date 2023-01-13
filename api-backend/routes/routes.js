@@ -21,8 +21,8 @@ module.exports = app => {
     // update student
     //router.put("/:id", students.update);
   
-    // remove a student with id
-    //router.delete("/:id", students.delete);
+    // remove a questionnaire with id
+    router.delete("/:id", questionnaire.delete);
   
     app.use('/intelliQ', router);
   };

@@ -30,6 +30,33 @@ exports.create = (req, res) => {
     });
 };
 
+// remove a questionnaire with the given id 
+exports.delete = (req, res) => {
+  const id = req.params.id;
+
+  Questionnaire.destroy({
+    where: { id: id }
+  })
+    .then(num => {
+      if (num == 1) {
+        res.send({
+          message: "Successfully deleted questionnaire!"
+        });
+      } else {
+        res.send({
+          message: `Something went wrong!Can't delete Questionnaire with id=${id}.`
+        });
+      }
+    })
+    .catch(err => {
+      res.status(500).send({
+        message: "Can't delete Questionnaire with id=" + id
+      });
+    });
+};
+
+
+
 /*
 // Retrieve all questionnaire
 exports.findAll = (req, res) => {

@@ -1,21 +1,13 @@
-/*
-const express = require('express');
-const app = express();
-const port = 9103;
-
-app.get('/', (req, res) => {
-  res.send('Hello, World!');
-});
-
-app.listen(port, () => {
-  console.log('Server listening on port 9103');
-});
-*/
-
 const cors = require("cors");
 const express = require("express");
 const app = express();
 const db = require("./models");
+
+//connect to endpoints to routers folder
+const chosen = require("./routes/chosen");
+const questions = require("./routes/questions");
+const questionnaire = require("./routes/questionnaire");
+const options = require("./routes/options");
 
 //this will re-set the database everytime you start the server
 db.sequelize.sync({ force: true }).then(() => {
@@ -39,8 +31,6 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to Student App - Backend!!!" });
 });
-
-require("./routes/routes.js")(app);
 
 // set port, listen for requests
 const PORT = process.env.PORT || 9103;
