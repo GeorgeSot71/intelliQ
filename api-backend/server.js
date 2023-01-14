@@ -34,11 +34,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // simple route
-app.get("/", (req, res) => {
+app.get("/intelliq_api", (req, res) => {
   res.json({ message: "Welcome to Student App - Backend!!!" });
 });
 
-app.use('/questionnaire', questionnaire);
+app.use('/intelliq_api/questionnaire', questionnaire);
 
 
 
