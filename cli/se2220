@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+import requests
+import argparse
+import sys
+
+from functions import *
+
+parser = argparse.ArgumentParser()
+args = parser.parse_args()
+
+if(len(sys.argv)<2):
+	outHelp()
+
+
+
+
+
+
+		
