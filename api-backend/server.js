@@ -10,7 +10,7 @@ const questionnaire = require("./routes/questionnaire");
 const options = require("./routes/options");
 
 //this will re-set the database everytime you start the server
-db.sequelize.sync({ force: true }).then(() => {
+db.sequelize.sync({ force: false }).then(() => {
   console.log("#droped the database and and re-synced.");
 });
 
