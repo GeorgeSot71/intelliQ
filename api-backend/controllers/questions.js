@@ -3,7 +3,7 @@ const Questions = db.questions;
 const Op = db.Sequelize.Op;
 
 //Insert new questionnaire
-exports.create = (req, res) => {
+exports.findAllforQuestion = (req, res) => {
     if (!req.body.qText) {
         res.status(400).send({
         message: "Content can not be empty!"

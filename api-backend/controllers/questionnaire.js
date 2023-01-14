@@ -1,6 +1,14 @@
 const db = require("../models");
-const Questionnaire = db.questionnaire;
-const Op = db.Sequelize.Op;
+//const Questionnaire = db.questionnaire;
+//const Op = db.Sequelize.Op;
+
+const sequelize = db.sequelize;
+var initModels = require("../models/init-models").initModels;
+var models = initModels(sequelize);
+// end of require models
+
+const Sequelize = require('sequelize');
+const op = Sequelize.Op;
 
 //Insert new questionnaire
 exports.create = (req, res) => {
@@ -18,7 +26,7 @@ exports.create = (req, res) => {
   };
 
   // Save questionnaire in the database
-  Questionnaire.create(questionnaire)
+  models.questionnaires.create(questionnaire)
     .then(data => {
       res.send(data);
     })
