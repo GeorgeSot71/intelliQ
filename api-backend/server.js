@@ -39,6 +39,7 @@ app.get("/intelliq_api", (req, res) => {
 });
 
 app.use('/intelliq_api/questionnaire', questionnaire);
+app.use('/intelliq_api/question', questions);
 
 
 

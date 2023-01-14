@@ -2,9 +2,11 @@ const questionsController = require("../controllers/questions.js");
 const express = require('express');
 const router = express.Router();
 
-//create table
-//router.post("/", questionsController.create);
+//search a question qith specified questionnaireID and qID
+router.get("/:questionnaireID/:questionID", questionsController.findAllforQuestion);
 
-//the rest of the endpoints
+//return chosens of a specified questions
+router.get("/getquestionanswers/:questionnaireID/:questionID", questionsController.findAllChosenforQuestion);
+
 
 module.exports = router;
