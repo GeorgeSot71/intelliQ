@@ -6,27 +6,24 @@ const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
 //Retrieve Questionnaire info
-exports.retrieve = (req, res) => {
-    if (!req.body.questionnaireID) {
+exports.showQuestionnaire = (req, res) => {
+  consol.log("mpika sto retrieve");
+    if (!req.params.questionnaireID) {
         res.status(400).json({
         message: "Please enter questionnaireID "
     });
     return;
     }
 
-  const questionnaire = {
-    questionnaireID: req.body.questionnaireID, //auto tha figei
-    questionnaireTitle: req.body.questionnaireTitle
-  };
+  const id = req.params.questionnaireID;
 
-  models.questionnaires.(questionnaire)
+  models.questionnaires.findByPk(id)
     .then(data => {
-      res.send(data);
+      res.json(data);
     })
     .catch(err => {
-      res.status(500).send({
-        message:
-          err.message || "Error occurred while creating the Questionnaire."
+      res.status(500).json({
+        message: "Couldnt load questionnaire with the id you provided "
       });
     });
 };
