@@ -1,19 +1,37 @@
 #!/usr/bin/python3
-import requests
 import argparse
 import sys
-
 from functions import *
 
 parser = argparse.ArgumentParser()
-args = parser.parse_args()
 
 if(len(sys.argv)<2):
 	outHelp()
 
+parser.add_argument('scope')
+args = parser.parse_args()
 
-
-
-
-
+if args.scope in {"healthcheck", "resetall", "questionnaire_upd","resetq","questionnaire","question","doanswer","getsessionanswers","getquestionanswers"}:
+	match args.scope:
+		case "healthcheck":
+			healthcheck()
+		case "resetall":
+			resetall()
+		case "questionnaire_upd" :
+			print(3)
+		case "resetq":
+			print(4)
+		case "questionnaire":
+			print(5)
+		case "question":
+			print(6)
+		case "doanswer":
+			print(7)
+		case "getsessionanswers":
+			print(8)
+		case "getquestionanswers":
+			print(9)
+else:
+	print("Please give one on the required scopes!")
+	exit()
 		
