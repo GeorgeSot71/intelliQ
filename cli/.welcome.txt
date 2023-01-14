@@ -1,0 +1,49 @@
+Welcome to the intelliQ CLI interface!
+
+Usage: "se2220 scope --param1 value1 [--param2 value2 ...] --format fff"
+
+Accepted Scopes:
+
+healthcheck 					: Checks the connection between the user and the database
+	Parameters:
+		none
+
+resetall						: Reinitializes the whole database (deletes everything)
+	Parameters:
+		none
+
+questionnaire_upd				: Creates a new questionnaire.
+	Parameters:
+		--source value 				: Accepts a json file with the questionnaire to be sumbitted to the system
+
+resetq							: Deletes every answer to a specific questionnaire
+	Parameters:
+		--questionnaire_id	value	: The ID of the questionnaire's answers to be deleted
+
+questionnaire					: Return a json object with the specified questionnaire's info (name, question, answers)
+	Parameters:
+		--questionnaire_id			: The ID of the desired questionnaire
+
+question						: Get information on a specific question of a questionnaire
+	Parameters:
+		--questionnaire_id			: The questionnaire ID
+		--question_id				: The ID of the specific question
+
+doanswer						: Answer a questionnaire
+	Parameter:
+		--questionnaire				: The questionnaire's ID to answer
+		--question_id				: The question's ID of that questionnaire
+		--session_id				: The ID of the session (used to keep track of complete questionnaire answer submissions)
+		--option_id					: The ID of the chosen option of this question
+
+getsessionanswers				: Get the answers that were given in a session
+	Parameters:
+		--questionnaire_id			: The ID of that questionnaire
+		--session_id				: he ID of the session (used to keep track of complete questionnaire answer submissions)
+
+getquestionanswers				: Get all the given answers on a specifig question of a questionnaire
+	Parameters:
+		--questionnaire_id			: The question's ID of that questionnaire
+		--question_id				: The ID of that question
+
+All of the above option can be extended using the "--format" option follewed by either "json" or "csv" to specify the desired input/output format
