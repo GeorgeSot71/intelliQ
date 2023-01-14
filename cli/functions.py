@@ -1,6 +1,6 @@
 import requests
 
-url = "http://localhost:9103/"
+base_url = "http://localhost:9103/intelliq_api/"
 
 def outHelp():
 	try:
@@ -11,7 +11,13 @@ def outHelp():
 		print("Could not open help file!")
 
 def healthcheck():
-	url_healthcheck = url+"healthcheck"
-	r = requests.get(url)
+	url_healthcheck = base_url+"healthcheck"
+	#do this in a try catch manner to catch connection issues
+	try:
+		response = requests.get(url_healthcheck)
+	except:
+		print("Cannot establish a connection to the API")
 	exit()
 
+def resetall():
+	exit()

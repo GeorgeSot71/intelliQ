@@ -1,11 +1,11 @@
 #!/usr/bin/python3
 import argparse
-import sys
+from sys import argv
 from functions import *
 
 parser = argparse.ArgumentParser()
 
-if(len(sys.argv)<2):
+if(len(argv)<2):
 	outHelp()
 
 parser.add_argument('scope')
