@@ -12,7 +12,7 @@ function initModels(sequelize) {
   var chosens = _chosens(sequelize, DataTypes);
 
 
-  questions.belongsTo(uestionnaires, { foreignKey: "questionnaireID"});
+  questions.belongsTo(questionnaires, { foreignKey: "questionnaireID"});
   questionnaires.hasMany(questions, { foreignKey: "questionnaireID", onDelete: 'cascade', onUpdate: 'cascade'});
   
   options.belongsTo(questions, { foreignKey: "qID"});
