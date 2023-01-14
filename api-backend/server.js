@@ -4,10 +4,10 @@ const app = express();
 const db = require("./models");
 
 //connect to endpoints to routers folder
-const chosen = require("./routes/chosen");
 const questions = require("./routes/questions");
 const questionnaire = require("./routes/questionnaire");
-const options = require("./routes/options");
+const getquestionanswers = require("./routes/getquestionanswers");
+
 
 //this will re-set the database everytime you start the server
 db.sequelize.sync({ force: false }).then(
@@ -34,12 +34,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // simple route
-app.get("/", (req, res) => {
+app.get("/intelliq_api", (req, res) => {
   res.json({ message: "Welcome to Student App - Backend!!!" });
 });
 
 app.use('/intelliq_api/questionnaire', questionnaire);
 app.use('/intelliq_api/question', questions);
+app.use('/intelliq_api/getquestionanswers', getquestionanswers);
 
 
 
