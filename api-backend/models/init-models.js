@@ -27,8 +27,6 @@ function initModels(sequelize) {
   chosens.belongsTo(options, { foreignKey: "optID", onDelete: 'cascade', onUpdate: 'cascade'});
   options.hasMany(chosens, { foreignKey: "optID"});
 
-  console.log("mpika");
-
   return {
     questionnaires,
     questions,
