@@ -73,10 +73,10 @@ exports.resetall = (req, res) => {
         res.send({
             status: "OK"
         });
-    }).catch(function() {
+    }).catch(err => {
         res.status(500).json({
             status: "failed",
-            reason: "Could not reset all tables!"
+            reason: err.message
         });
     });
 };

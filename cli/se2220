@@ -1,13 +1,18 @@
 #!/usr/bin/python3
 import argparse
-from sys import argv
-from functions import *
+from sys import argv, path
+from calls import *
 
 parser = argparse.ArgumentParser()
 
 #check if no arguments were passed and output help
 if(len(argv)<2): 
-	outHelp()
+	try:
+		with open("./.welcome.txt", "r") as fileOut:
+			print(fileOut.read())
+			quit()
+	except IOError:
+		print("Could not open help file!")
 
 parser.add_argument('scope')
 args = parser.parse_args()
