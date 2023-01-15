@@ -3,6 +3,7 @@ module.exports = {
     USER: "root",
     PASSWORD: "root",
     DB: "intelliQ",
+    PORT: '3306',
     dialect: "mysql",
     pool: {//pool configuration
       max: 5,//maximum number of connection in pool
