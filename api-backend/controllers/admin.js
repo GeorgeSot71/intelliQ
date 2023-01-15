@@ -36,6 +36,7 @@ exports.healthcheck = (req, res) => {
         console.error("Unable to connect to the database", err);
     });
 };
+
 exports.delete = (req, res) => {
     const id = req.params.questionnaireID;
   
@@ -58,4 +59,48 @@ exports.delete = (req, res) => {
           message: "Can't delete questionnaire with id=" + id
         });
       });
-  };
+};
+
+//george
+//it works --> empties all tables questionnaires, questions (through CASCADE), options (through CASCADE), chosens (through CASCADE)
+exports.resetall = (req, res) => {
+  
+    models.questionnaires.destroy({
+        where: {},
+    })
+    .then(function() {
+        console.log("Reseted all the tables! Starting Fresh!")
+        res.send({
+            status: "OK"
+        });
+    }).catch(function() {
+        res.status(500).json({
+            status: "failed",
+            reason: "Could not reset all tables!"
+        });
+    });
+};
+
+
+//under construction
+exports.importquestionnaire = (req, res) => {
+    if (!req.body.questionnaireTitle || !req.body.questionnaireID) {
+        res.status(400).send({
+            message: "Content can not be empty!"
+        });
+    return;
+    }
+
+    models.questionnaires.create({
+        questionnaireID: req.body.questionnaireID,
+        questionnaireTitle: req.body.questionnaireTitle,
+    })
+    .then(data => {
+      res.json(data);
+    })
+    .catch(err => {
+        res.status(500).json({
+            message: "Error inserting questionnaire (with questions and options) to databse."
+        });
+    });
+};
