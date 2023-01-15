@@ -15,7 +15,7 @@ module.exports = (sequelize, Sequelize) => {
 
       nextqID: {
         type: Sequelize.STRING,
-        allowNull: false,
+        allowNull: true,
         references: {
           model: 'questions',
           key: 'qID'

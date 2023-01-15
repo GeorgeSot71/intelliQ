@@ -7,6 +7,7 @@ const db = require("./models");
 const questions = require("./routes/questions");
 const questionnaire = require("./routes/questionnaire");
 const getquestionanswers = require("./routes/getquestionanswers");
+const doanswer = require("./routes/doanswer");
 
 
 //this will re-set the database everytime you start the server
@@ -41,7 +42,7 @@ app.get("/intelliq_api", (req, res) => {
 app.use('/intelliq_api/questionnaire', questionnaire);
 app.use('/intelliq_api/question', questions);
 app.use('/intelliq_api/getquestionanswers', getquestionanswers);
-
+app.use('/intelliq_api/doanswer', doanswer);
 
 
 
