@@ -5,13 +5,15 @@ from functions import *
 
 parser = argparse.ArgumentParser()
 
-if(len(argv)<2):
+#check if no arguments were passed and output help
+if(len(argv)<2): 
 	outHelp()
 
 parser.add_argument('scope')
 args = parser.parse_args()
 
-if args.scope in {"healthcheck", "resetall", "questionnaire_upd","resetq","questionnaire","question","doanswer","getsessionanswers","getquestionanswers"}:
+available_scopes = {"healthcheck", "resetall", "questionnaire_upd","resetq","questionnaire","question","doanswer","getsessionanswers","getquestionanswers"}
+if args.scope in available_scopes:
 	match args.scope:
 		case "healthcheck":
 			healthcheck()
