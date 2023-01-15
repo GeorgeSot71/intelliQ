@@ -18,9 +18,7 @@ exports.healthcheck = (req, res) => {
         '; port=' +
 		databaseConfig.PORT +
 		'; user=' +
-		databaseConfig.USER +
-		'; password=' +
-		databaseConfig.PASSWORD;
+		databaseConfig.USER;
     sequelize.authenticate()
     .then(() => {
         res.status(200).json({
@@ -33,7 +31,7 @@ exports.healthcheck = (req, res) => {
         res.status(500).json({
             status: 'failed',
             dbconnection: connectionString,
-            error: error.message
+            error: err.message
         });
         console.error("Unable to connect to the database", err);
     });
@@ -46,8 +44,8 @@ exports.delete = (req, res) => {
     })
       .then(num => {
         if (num == 1) {
-          res.send({
-            message: "Successfully deleted questionnaire!"
+          res.json({
+            message: "Successfully deleted questionnaire!",
           });
         } else {
           res.json({
