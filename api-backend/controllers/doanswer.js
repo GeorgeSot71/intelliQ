@@ -7,10 +7,10 @@ const op = Sequelize.Op;
 
 exports.doanswer = (req, res) => {
 	
-	if (!req.params.sessionID) {
+	if (!req.params.sessionID || !req.params.optionID || !req.params.questionID || !req.params.questionnaireID) {
         res.status(400).send({
-        message: "Content can not be empty!"
-    });
+        	message: "Content can not be empty!"
+    	});
     return;
     }
 

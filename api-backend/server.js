@@ -9,7 +9,7 @@ const questionnaire = require("./routes/questionnaire");
 const getquestionanswers = require("./routes/getquestionanswers");
 const doanswer = require("./routes/doanswer");
 const getsessionanswers = require("./routes/getsessionanswers");
-
+const admin_g = require("./routes/admin_g");
 
 //this will re-set the database everytime you start the server
 db.sequelize.sync({ force: false }).then(
@@ -45,6 +45,10 @@ app.use('/intelliq_api/question', questions);
 app.use('/intelliq_api/getquestionanswers', getquestionanswers);
 app.use('/intelliq_api/doanswer', doanswer);
 app.use('/intelliq_api/getsessionanswers', getsessionanswers);
+
+
+
+app.use('/intelliq_api/admin', admin_g);
 
 module.exports = app;
 
