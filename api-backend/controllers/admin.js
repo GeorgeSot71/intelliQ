@@ -84,26 +84,55 @@ exports.resetall = (req, res) => {
 
 //under construction --> IT DOESNT WORK :(
 exports.importquestionnaire = (req, res) => {
+    /*
     if (!req.body.questionnaireTitle || !req.body.questionnaireID) {
         res.status(400).send({
             message: "Content can not be empty!"
         });
     return;
     }
-
-    var jsondata = req.body;
-    var values = [];
-
-    for(var i=0; i< jsondata.length; i++)
-      values.push([jsondata[i].name,jsondata[i].age]);
-
-    //Bulk insert using nested array [ [a,b],[c,d] ] will be flattened to (a,b),(c,d)
-    sequelize.query('INSERT INTO questionnaires INNER JOIN questions INNER JOIN options (questionnaireID, questionnaireTitle, qID, qtext, optID, opttxt, nextqID) VALUES ?', [values], function(err,result) {
-      if(err) {
-         res.send('Error');
-      }
-     else {
-         res.send('Success');
-      }
+    */
+    //edq tha ginei to insert tou questionnaire
+    const questionnaireID = req.body.questionnaireID;
+    models.questionnaires.create({
+        questionnaireID: req.body.questionnaireID,
+        questionnaireTitle: req.body.questionnaireTitle,
+    })
+    .then(data =>{
+        console.log("Inserted questionnaire");
+    })
+    .catch(err =>{
+        console.log("Cannot insert questionnaire");
     });
+
+    for (var key in req.body.questions){
+        console.log(req.body.questions[key].qtext);
+
+        models.questions.create({
+            qID: req.body.questions[key].qID,
+            qtext: req.body.questions[key].qtext,
+            questionnaireID: questionnaireID,
+        })
+        .then(data =>{
+            console.log("Inserted question");
+        })
+        .catch(err =>{
+            console.log("Cannot insert question");
+        });
+        
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 };
