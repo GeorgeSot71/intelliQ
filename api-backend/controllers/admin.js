@@ -84,55 +84,67 @@ exports.resetall = (req, res) => {
 
 //under construction --> IT DOESNT WORK :(
 exports.importquestionnaire = (req, res) => {
-    /*
-    if (!req.body.questionnaireTitle || !req.body.questionnaireID) {
-        res.status(400).send({
-            message: "Content can not be empty!"
-        });
-    return;
-    }
-    */
-    //edq tha ginei to insert tou questionnaire
-    const questionnaireID = req.body.questionnaireID;
+    const questionnaireID = req.body.questionnaireID; // gia na thimate to questionnaireid sto questions table
+
     models.questionnaires.create({
         questionnaireID: req.body.questionnaireID,
         questionnaireTitle: req.body.questionnaireTitle,
     })
     .then(data =>{
-        console.log("Inserted questionnaire");
+        
     })
     .catch(err =>{
-        console.log("Cannot insert questionnaire");
+        res.status(500).json({
+            status: "failed during insertion of questionnaire",
+            reason: err.message
+        });
     });
 
-    for (var key in req.body.questions){
-        console.log(req.body.questions[key].qtext);
-
+    // add every question
+    for (var question_iterator in req.body.questions){
         models.questions.create({
-            qID: req.body.questions[key].qID,
-            qtext: req.body.questions[key].qtext,
+            qID: req.body.questions[question_iterator].qID,
+            qtext: req.body.questions[question_iterator].qtext,
             questionnaireID: questionnaireID,
         })
         .then(data =>{
-            console.log("Inserted question");
+            
         })
         .catch(err =>{
-            console.log("Cannot insert question");
+            res.status(500).json({
+                status: "failed during insertion of questions",
+                reason: err.message
+            });
         });
-        
     }
 
+    // for every question
+    for (var question_iterator in req.body.questions){
+        const qID = req.body.questions[question_iterator].qID; // gia na thimate to qid sto options table
+        // add every option
+        for (var option_iterator in req.body.questions[question_iterator].options){
+            
+            let dash = "-";
+            let nextqID = req.body.questions[question_iterator].options[option_iterator].nextqID;
+            if (nextqID == dash){
+                nextqID = null;
+            }
 
-
-
-
-
-
-
-
-
-
-
-
-
+            models.options.create({
+                qID: qID,
+                optID: req.body.questions[question_iterator].options[option_iterator].optID,
+                opttxt: req.body.questions[question_iterator].options[option_iterator].opttxt,
+                nextqID: nextqID,
+            })
+            .then(data =>{
+                
+            })
+            .catch(err =>{
+                res.status(500).json({
+                    status: "failed during insertion of questions",
+                    reason: err.message
+                });
+            });
+        }
+    }
 };
