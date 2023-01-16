@@ -82,7 +82,7 @@ exports.resetall = (req, res) => {
 };
 
 
-//under construction
+//under construction --> IT DOESNT WORK :(
 exports.importquestionnaire = (req, res) => {
     if (!req.body.questionnaireTitle || !req.body.questionnaireID) {
         res.status(400).send({
@@ -91,16 +91,19 @@ exports.importquestionnaire = (req, res) => {
     return;
     }
 
-    models.questionnaires.create({
-        questionnaireID: req.body.questionnaireID,
-        questionnaireTitle: req.body.questionnaireTitle,
-    })
-    .then(data => {
-      res.json(data);
-    })
-    .catch(err => {
-        res.status(500).json({
-            message: "Error inserting questionnaire (with questions and options) to databse."
-        });
+    var jsondata = req.body;
+    var values = [];
+
+    for(var i=0; i< jsondata.length; i++)
+      values.push([jsondata[i].name,jsondata[i].age]);
+
+    //Bulk insert using nested array [ [a,b],[c,d] ] will be flattened to (a,b),(c,d)
+    sequelize.query('INSERT INTO questionnaires INNER JOIN questions INNER JOIN options (questionnaireID, questionnaireTitle, qID, qtext, optID, opttxt, nextqID) VALUES ?', [values], function(err,result) {
+      if(err) {
+         res.send('Error');
+      }
+     else {
+         res.send('Success');
+      }
     });
 };

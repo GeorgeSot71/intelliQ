@@ -2,6 +2,10 @@ const cors = require("cors");
 const express = require("express");
 const app = express();
 const db = require("./models");
+var bodyParser = require('body-parser');
+const https = require('https');
+var fs = require('fs');
+const path = require('path');
 
 //connect to endpoints to routers folder
 const questions = require("./routes/questions");
@@ -29,12 +33,18 @@ var corsOptions = {
 };
 
 app.use(cors(corsOptions));
-
+app.use(bodyParser.json());
 // parse requests of content-type - application/json
 app.use(express.json());
 
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
+
+const sslServer = https.createServer(
+    {
+        key: fs.readFileSync(path.join(__dirname, '../cert', 'key.pem')),
+        cert: fs.readFileSync(path.join(__dirname, '../cert', 'cert.pem'))
+    }, app)
 
 // simple route
 app.get("/intelliq_api", (req, res) => {
@@ -52,6 +62,6 @@ module.exports = app;
 
 // set port, listen for requests
 const PORT = process.env.PORT || 9103;
-app.listen(PORT, () => {
+sslServer.listen(PORT, () => {
   console.log(`Server is up and running on port ${PORT}.`);
 });
