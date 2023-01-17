@@ -40,13 +40,13 @@ exports.healthcheck = (req, res) => {
 exports.delete = (req, res) => {
     const id = req.params.questionnaireID;
   
-    models.questionnaires.destroy({
+    models.chosens.destroy({
       where: { questionnaireID: id }
     })
       .then(num => {
         if (num == 1) {
           res.json({
-            message: "Successfully deleted questionnaire!",
+            status: "OK",
           });
         } else {
           res.json({
@@ -56,7 +56,8 @@ exports.delete = (req, res) => {
       })
       .catch(err => {
         res.status(500).json({
-          message: "Can't delete questionnaire with id=" + id
+          status: "failed",
+          reason: err.message,
         });
       });
 };
@@ -69,7 +70,7 @@ exports.resetall = (req, res) => {
         where: {},
     })
     .then(function() {
-        console.log("Reseted all the tables! Starting Fresh!")
+        //console.log("Reseted all the tables! Starting Fresh!")
         res.send({
             status: "OK"
         });
