@@ -46,4 +46,4 @@ getquestionanswers				: Get all the given answers on a specifig question of a qu
 		--questionnaire_id			: The question's ID of that questionnaire
 		--question_id				: The ID of that question
 
-All of the above option can be extended using the "--format" option follewed by either "json" or "csv" to specify the desired input/output format
+All of the above option can be extended using the "--format" option followed by either "json" or "csv" to specify the desired input/output format
