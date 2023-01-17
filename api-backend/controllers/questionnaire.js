@@ -27,7 +27,7 @@ exports.showQuestionnaire = (req, res) => {
   })
   .catch(err => {
     res.status(500).json({
-      message: "Couldnt load questionnaire with the id you provided "
+      message: "Couldn't load questionnaire with the id you provided "
     });
   });
 };
