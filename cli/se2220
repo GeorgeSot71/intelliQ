@@ -1,44 +1,53 @@
 #!/usr/bin/python3
 import argparse
 from sys import argv, path
-from calls import *
+from admin_calls import *
+
+if (len(argv) < 2):
+    try:
+        with open("./.welcome.txt", "r") as fileOut:
+            print(fileOut.read())
+            quit()
+    except IOError:
+        print("Could not open help file!")
 
 parser = argparse.ArgumentParser()
+available_scopes = ['healthcheck', 'resetall', 'questionnaire_upd', 'resetq',
+                    'questionnaire', 'question', 'doanswer', 'getsessionanswers', 'getquestionanswers']
+parser.add_argument('scope', metavar='scope',
+                    help='Use on the available scopes, use ./se220 for more informatiion', choices=available_scopes)
+parser.add_argument('--questionnaire_id')
+parser.add_argument('--source')
+parser.add_argument('--question_id')
+parser.add_argument('--session_id')
+parser.add_argument('--option_id')
+parser.add_argument('--format', choices=['csv', 'json'])
 
-#check if no arguments were passed and output help
-if(len(argv)<2): 
-	try:
-		with open("./.welcome.txt", "r") as fileOut:
-			print(fileOut.read())
-			quit()
-	except IOError:
-		print("Could not open help file!")
-
-parser.add_argument('scope')
 args = parser.parse_args()
 
-available_scopes = {"healthcheck", "resetall", "questionnaire_upd","resetq","questionnaire","question","doanswer","getsessionanswers","getquestionanswers"}
-if args.scope in available_scopes:
-	match args.scope:
-		case "healthcheck":
-			healthcheck()
-		case "resetall":
-			resetall()
-		case "questionnaire_upd" :
-			print(3)
-		case "resetq":
-			print(4)
-		case "questionnaire":
-			print(5)
-		case "question":
-			print(6)
-		case "doanswer":
-			print(7)
-		case "getsessionanswers":
-			print(8)
-		case "getquestionanswers":
-			print(9)
-else:
-	print("Please give one on the required scopes!")
-	exit()
-		
+match args.scope:
+	case "healthcheck":
+		healthcheck()
+	case "resetall":
+		resetall()
+	case "questionnaire_upd":
+		if(args.source==None):
+			print("Please specify the questionnaire's file. See help message")
+		else:
+			questionnaire_upd(args.source)
+	case "resetq":
+		if(args.questionnaire_id==None):
+			print("Please specify a questionnaire ID to reset.")
+		else:
+			resetq(args.questionnaire_id)
+	case "questionnaire":
+		print(5)
+	case "question":
+		print(6)
+	case "doanswer":
+		print(7)
+	case "getsessionanswers":
+		print(8)
+	case "getquestionanswers":
+		print(9)
+
