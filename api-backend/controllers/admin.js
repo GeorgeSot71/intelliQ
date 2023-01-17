@@ -82,40 +82,40 @@ exports.resetall = (req, res) => {
 };
 
 
-//under construction --> IT DOESNT WORK :(
-exports.importquestionnaire = (req, res) => {
+//it works!!!
+exports.importquestionnaire = async (req, res) => {
     const questionnaireID = req.body.questionnaireID; // gia na thimate to questionnaireid sto questions table
 
-    models.questionnaires.create({
-        questionnaireID: req.body.questionnaireID,
-        questionnaireTitle: req.body.questionnaireTitle,
-    })
-    .then(data =>{
-        
-    })
-    .catch(err =>{
-        res.status(500).json({
-            status: "failed during insertion of questionnaire",
-            reason: err.message
+    try{
+        await models.questionnaires.create({
+            questionnaireID: req.body.questionnaireID,
+            questionnaireTitle: req.body.questionnaireTitle,
         });
-    });
+    }
+    catch(err){
+        res.status(500).json({
+            status: "Failed to import questionnaire",
+            reason: err.message,
+        });
+        return;
+    }
 
     // add every question
     for (var question_iterator in req.body.questions){
-        models.questions.create({
-            qID: req.body.questions[question_iterator].qID,
-            qtext: req.body.questions[question_iterator].qtext,
-            questionnaireID: questionnaireID,
-        })
-        .then(data =>{
-            
-        })
-        .catch(err =>{
-            res.status(500).json({
-                status: "failed during insertion of questions",
-                reason: err.message
+        try{
+            await models.questions.create({
+                qID: req.body.questions[question_iterator].qID,
+                qtext: req.body.questions[question_iterator].qtext,
+                questionnaireID: questionnaireID,
             });
-        });
+        }
+        catch(err){
+            res.status(500).json({
+                status: "Failed to import questionnaire",
+                reason: err.message,
+            });
+            return;
+        }
     }
 
     // for every question
@@ -129,22 +129,24 @@ exports.importquestionnaire = (req, res) => {
             if (nextqID == dash){
                 nextqID = null;
             }
-
-            models.options.create({
-                qID: qID,
-                optID: req.body.questions[question_iterator].options[option_iterator].optID,
-                opttxt: req.body.questions[question_iterator].options[option_iterator].opttxt,
-                nextqID: nextqID,
-            })
-            .then(data =>{
-                
-            })
-            .catch(err =>{
-                res.status(500).json({
-                    status: "failed during insertion of questions",
-                    reason: err.message
+            try{
+                await models.options.create({
+                    qID: qID,
+                    optID: req.body.questions[question_iterator].options[option_iterator].optID,
+                    opttxt: req.body.questions[question_iterator].options[option_iterator].opttxt,
+                    nextqID: nextqID,
                 });
-            });
+            }
+            catch(err){
+                res.status(500).json({
+                    status: "Failed to import questionnaire",
+                    reason: err.message,
+                });
+                return; 
+            }
         }
     }
+    res.status(200).json({
+        status: "The questionnaire has been imported successfully"
+    });
 };
