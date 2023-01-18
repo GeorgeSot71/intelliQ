@@ -32,6 +32,12 @@ exports.doanswer = (req, res) => {
 	}
 	else {
 		console.log("teleioni me txt");
+		if(!req.query.answertext){
+			res.status(400).send({
+				message: "Answert text can not be empty!"
+			});
+		return;
+		}
 		models.chosens.create({
 			sessionID: req.params.sessionID,
 			optID: req.params.optionID,
