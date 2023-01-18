@@ -37,6 +37,11 @@ module.exports = (sequelize, Sequelize) => {
         }
       },
 
+      answertext: {
+        type: Sequelize.STRING,
+        allowNull: true,
+        defaultValue: null,
+      },
 
     },
 

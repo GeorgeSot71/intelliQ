@@ -13,20 +13,40 @@ exports.doanswer = (req, res) => {
     	});
     return;
     }
-
- 	models.chosens.create({
- 		sessionID: req.params.sessionID,
-    	optID: req.params.optionID,
-    	qID: req.params.questionID,
-    	questionnaireID: req.params.questionnaireID,
- 	})
-    .then(data => {
-      res.send(data);
-    })
-    .catch(err => {
-    	res.status(500).json({
-        	message: "Error inserting answer to databse."
-    	});
-    });
+	if(!req.params.optionID.endsWith("TXT")){
+		models.chosens.create({
+			sessionID: req.params.sessionID,
+			optID: req.params.optionID,
+			qID: req.params.questionID,
+			questionnaireID: req.params.questionnaireID,
+			answertext: null
+		})
+		.then(data => {
+		res.send(data);
+		})
+		.catch(err => {
+			res.status(500).json({
+				message: "Error inserting answer to databse."
+			});
+		});
+	}
+	else {
+		console.log("teleioni me txt");
+		models.chosens.create({
+			sessionID: req.params.sessionID,
+			optID: req.params.optionID,
+			qID: req.params.questionID,
+			questionnaireID: req.params.questionnaireID,
+			answertext: req.query.answertext
+		})
+		.then(data => {
+		res.send(data);
+		})
+		.catch(err => {
+			res.status(500).json({
+				message: "Error inserting answer to databse."
+			});
+		});
+	}
 };
 
