@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from os import system
+system("mysql -u root -p -e \"DROP DATABASE IF EXISTS intelliQ;CREATE DATABASE intelliQ;\"")
