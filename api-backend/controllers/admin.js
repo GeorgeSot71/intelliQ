@@ -140,7 +140,8 @@ exports.importquestionnaire = async (req, res) => {
     }
     catch(error){
         res.status(500).json({
-            status: "Failed to import questionnaire"
+            status: "Failed to import questionnaire",
+            reason: error.message
         });
     }
 };

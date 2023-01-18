@@ -2,6 +2,7 @@
 import argparse
 from sys import argv, path
 from admin_calls import *
+from user_calls import *
 
 if (len(argv) < 2):
     try:
@@ -41,7 +42,10 @@ match args.scope:
 		else:
 			resetq(args.questionnaire_id)
 	case "questionnaire":
-		print(5)
+		if(args.questionnaire_id==None):
+			print("Please specify a questionnaire ID to get information about.")
+		else:
+			questionnaire(args.questionnaire_id)
 	case "question":
 		print(6)
 	case "doanswer":
