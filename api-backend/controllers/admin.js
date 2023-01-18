@@ -151,3 +151,35 @@ exports.importquestionnaire = async (req, res) => {
         status: "The questionnaire has been imported successfully"
     });
 };
+
+exports.statistics = async (req, res) => {
+      //after checks
+      var output = {
+        questionnaireID: req.params.questionnaireID,
+      };
+
+      var key = 'statistics';
+      output[key] = [];
+
+    try{
+        const stats = await models.chosens.findAll({
+            where: {
+                questionnaireID: req.params.questionnaireID,
+            },
+            attributes: ['optID', [sequelize.fn('count', sequelize.col('optID')), 'Times Selected']],
+            group: ['optID'],
+            raw: true,
+            order: Sequelize.literal('optID'),
+        });
+        output[key]=stats;
+    }
+    catch(err){
+        res.status(500).json({
+            status: "Failed to retrive statistics",
+            reason: err.message,  
+        });
+        return;
+    }
+    res.status(200).json(output);
+
+};
