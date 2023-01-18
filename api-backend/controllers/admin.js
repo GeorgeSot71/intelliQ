@@ -88,68 +88,61 @@ exports.importquestionnaire = async (req, res) => {
     const questionnaireID = req.body.questionnaireID; // gia na thimate to questionnaireid sto questions table
 
     try{
-        await models.questionnaires.create({
-            questionnaireID: req.body.questionnaireID,
-            questionnaireTitle: req.body.questionnaireTitle,
-        });
-    }
-    catch(err){
-        res.status(500).json({
-            status: "Failed to import questionnaire",
-            reason: err.message,
-        });
-        return;
-    }
-
-    // add every question
-    for (var question_iterator in req.body.questions){
-        try{
-            await models.questions.create({
-                qID: req.body.questions[question_iterator].qID,
-                qtext: req.body.questions[question_iterator].qtext,
-                questionnaireID: questionnaireID,
+        const result = await sequelize.transaction(async (t) => {
+            await models.questionnaires.create({
+                questionnaireID: req.body.questionnaireID,
+                questionnaireTitle: req.body.questionnaireTitle,
+            },
+            {
+                transaction: t,
             });
-        }
-        catch(err){
-            res.status(500).json({
-                status: "Failed to import questionnaire",
-                reason: err.message,
-            });
-            return;
-        }
-    }
 
-    // for every question
-    for (var question_iterator in req.body.questions){
-        const qID = req.body.questions[question_iterator].qID; // gia na thimate to qid sto options table
-        // add every option
-        for (var option_iterator in req.body.questions[question_iterator].options){
+            // add every question
+            for (var question_iterator in req.body.questions){
+
+                await models.questions.create({
+                    qID: req.body.questions[question_iterator].qID,
+                    qtext: req.body.questions[question_iterator].qtext,
+                    questionnaireID: questionnaireID,
+                },
+                {
+                    transaction: t,
+                });
+
+            }
+
+            // for every question
+            for (var question_iterator in req.body.questions){
+                const qID = req.body.questions[question_iterator].qID; // gia na thimate to qid sto options table
+                for (var option_iterator in req.body.questions[question_iterator].options){
+                    let dash = "-";
+                    let nextqID = req.body.questions[question_iterator].options[option_iterator].nextqID;
+                    if (nextqID == dash){
+                        nextqID = null;
+                    }
+                    await models.options.create({
+                        qID: qID,
+                        optID: req.body.questions[question_iterator].options[option_iterator].optID,
+                        opttxt: req.body.questions[question_iterator].options[option_iterator].opttxt,
+                        nextqID: nextqID,
+                    },
+                    {
+                        transaction: t,
+                    });
+                }
+            }
             
-            let dash = "-";
-            let nextqID = req.body.questions[question_iterator].options[option_iterator].nextqID;
-            if (nextqID == dash){
-                nextqID = null;
-            }
-            try{
-                await models.options.create({
-                    qID: qID,
-                    optID: req.body.questions[question_iterator].options[option_iterator].optID,
-                    opttxt: req.body.questions[question_iterator].options[option_iterator].opttxt,
-                    nextqID: nextqID,
-                });
-            }
-            catch(err){
-                res.status(500).json({
-                    status: "Failed to import questionnaire",
-                    reason: err.message,
-                });
-                return; 
-            }
-        }
+        });
+        
+        res.status(200).json({
+          status: "The questionnaire has been imported successfully"
+        });
     }
-    res.status(200).json({
-        status: "The questionnaire has been imported successfully"
-    });
+    catch(error){
+        res.status(500).json({
+            status: "Failed to import questionnaire"
+        });
+    }
 };
 
 exports.statistics = async (req, res) => {
