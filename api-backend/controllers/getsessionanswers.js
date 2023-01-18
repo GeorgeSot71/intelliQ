@@ -5,30 +5,59 @@ var models = initModels(sequelize);
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
-exports.getsessionanswers = (req, res) => {
+exports.getsessionanswers = async (req, res) => {
   const questionnaireID_param = req.params.questionnaireID;
   const sessionID_param = req.params.sessionID;
 
-  models.chosens.findAll({
-    where: {
-      sessionID : sessionID_param,
-      questionnaireID: questionnaireID_param,
-    },
-    attributes: ['questionnaireID', 'sessionID', 'qID', 'optID'],
-    order: Sequelize.literal('qID')
-  })
-    .then(data => {
-      if (data) {
-        res.json(data);
-      } else {
-        res.status(404).json({
-          message: `Cannot find answers for questionnaire from sessionID and questionnaireID you provided`
-        });
-      }
-    })
-    .catch(err => {
-      res.status(500).json({
-        message: "Error retrieving session answers!"
-      });
+  try{
+    const check = await models.chosens.findOne({
+          where: {
+            sessionID: sessionID_param,
+            questionnaireID: questionnaireID_param,
+          }
     });
+    if(check==null){
+      res.status(404).json({
+          status: "Questionnaire or session not found",
+          reason: err.message,
+      });
+      return;
+    }
+  }
+  catch(err){
+    res.status(500).json({
+          status: "Internal Server Error",
+    });
+    return;
+  }
+
+
+  //after checks
+  var output = {
+    questionnaireID: questionnaireID_param,
+    sessionID: sessionID_param,
+  };
+
+  var key = 'answers';
+  output[key] = [];
+
+  try{
+      const specified = await models.chosens.findAll({
+          where: {
+            sessionID: sessionID_param,
+            questionnaireID: questionnaireID_param,
+          },
+          attributes: ['qID', 'optID'],
+      });
+      output[key]=specified;
+  }
+  catch(err){
+      res.status(500).json({
+          status: "Failed 2",
+          reason: err.message,
+      });
+      return;
+  }
+  
+  res.status(200).json(output);
 };
