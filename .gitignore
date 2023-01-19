@@ -1,4 +1,3 @@
 .gitignore
 api-backend/node_modules/
 cli/__pycache__/
-cli/test_questionnaire.json
