@@ -28,16 +28,16 @@ function initModels(sequelize) {
   chosens.belongsTo(options, { foreignKey: "optID", onDelete: 'cascade', onUpdate: 'cascade'});
   options.hasMany(chosens, { foreignKey: "optID"});
 
-  sequelize.query(
-  `DELIMITER $$ 
-  CREATE TRIGGER options_among_possible BEFORE INSERT ON chosens 
-  FOR EACH ROW BEGIN IF NEW.optID NOT IN 
-  (SELECT options.optID FROM options 
-  INNER JOIN questions ON options.optID=questions.qID) 
-  THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'You cannot add a chosen in an option ,that does not exist among possibles answers'; 
-  END IF; 
-  END;$$ 
-  DELIMITER;`);
+  // sequelize.query(
+  // `DELIMITER $$ 
+  // CREATE TRIGGER options_among_possible BEFORE INSERT ON chosens 
+  // FOR EACH ROW BEGIN IF NEW.optID NOT IN 
+  // (SELECT options.optID FROM options 
+  // INNER JOIN questions ON options.optID=questions.qID) 
+  // THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'You cannot add a chosen in an option ,that does not exist among possibles answers'; 
+  // END IF; 
+  // END;$$ 
+  // DELIMITER;`);
 
   return {
     questionnaires,

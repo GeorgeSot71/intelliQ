@@ -1,0 +1,25 @@
+import requests
+import json
+base_url = "https://localhost:9103/intelliq_api/"
+certificate =  "../cert/Soft-Eng22-20.crt"
+
+def questionnaire(quest_id):
+	try:
+		response = requests.get(base_url+"questionnaire/"+quest_id, verify = certificate)
+	except requests.exceptions.HTTPError as e:
+		print("HTTP Error from API"+str(e))
+		exit()
+	except requests.exceptions.ConnectionError as e:
+		print("Could not establish a connection to the API\n"+str(e))
+		exit()
+
+	if(response.status_code == 200):
+		print(response.json())
+	elif(response.status_code == 500):
+		if(response.json()["message"]):
+			print("Could not receive the questionnaire's info with the following message:\n"+response.json()["message"])
+		else:
+			print("Got the following error message which could not be decoded:\n"+response.text)
+	else:
+		print("Got an unexpteced respone code, dumping response\n"+str(response))
+	exit()

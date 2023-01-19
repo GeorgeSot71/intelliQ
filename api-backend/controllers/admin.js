@@ -85,45 +85,47 @@ exports.resetall = (req, res) => {
 
 //it works!!!
 exports.importquestionnaire = async (req, res) => {
-    const questionnaireID = req.body.questionnaireID; // gia na thimate to questionnaireid sto questions table
+    const file = req.file
+    const jsonData = JSON.parse(file.buffer.toString());
+    const questionnaireID = jsonData.questionnaireID; // gia na thimate to questionnaireid sto questions table
 
+    console.log("this raaaaan!!!\n");
     try{
         const result = await sequelize.transaction(async (t) => {
             await models.questionnaires.create({
-                questionnaireID: req.body.questionnaireID,
-                questionnaireTitle: req.body.questionnaireTitle,
+                questionnaireID: jsonData.questionnaireID,
+                questionnaireTitle: jsonData.questionnaireTitle,
             },
             {
                 transaction: t,
             });
 
             // add every question
-            for (var question_iterator in req.body.questions){
+            for (var question_iterator in jsonData.questions){
 
                 await models.questions.create({
-                    qID: req.body.questions[question_iterator].qID,
-                    qtext: req.body.questions[question_iterator].qtext,
+                    qID: jsonData.questions[question_iterator].qID,
+                    qtext: jsonData.questions[question_iterator].qtext,
                     questionnaireID: questionnaireID,
                 },
                 {
                     transaction: t,
                 });
-
             }
 
             // for every question
-            for (var question_iterator in req.body.questions){
-                const qID = req.body.questions[question_iterator].qID; // gia na thimate to qid sto options table
-                for (var option_iterator in req.body.questions[question_iterator].options){
+            for (var question_iterator in jsonData.questions){
+                const qID = jsonData.questions[question_iterator].qID; // gia na thimate to qid sto options table
+                for (var option_iterator in jsonData.questions[question_iterator].options){
                     let dash = "-";
-                    let nextqID = req.body.questions[question_iterator].options[option_iterator].nextqID;
+                    let nextqID = jsonData.questions[question_iterator].options[option_iterator].nextqID;
                     if (nextqID == dash){
                         nextqID = null;
                     }
                     await models.options.create({
                         qID: qID,
-                        optID: req.body.questions[question_iterator].options[option_iterator].optID,
-                        opttxt: req.body.questions[question_iterator].options[option_iterator].opttxt,
+                        optID: jsonData.questions[question_iterator].options[option_iterator].optID,
+                        opttxt: jsonData.questions[question_iterator].options[option_iterator].opttxt,
                         nextqID: nextqID,
                     },
                     {
@@ -143,6 +145,7 @@ exports.importquestionnaire = async (req, res) => {
             status: "Failed to import questionnaire",
             reason: error.message
         });
+        console.log(error)
     }
 };
 
