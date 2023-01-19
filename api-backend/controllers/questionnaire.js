@@ -27,7 +27,7 @@ exports.showQuestionnaire = (req, res) => {
       res.json(data[0]);
     } else {
       res.status(404).send({
-        message: `Cannot find Questionnaire with questionnaireID=${id}.`
+        message: `Cannot find Questionnaire with questionnaireID = ${id}.`
       });
     }
   })
