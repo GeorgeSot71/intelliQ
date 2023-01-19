@@ -23,11 +23,11 @@ exports.showQuestionnaire = (req, res) => {
     order: Sequelize.literal('qID')
   })
   .then(data => {
-    if (data) {
+    if (data==null) {
       res.json(data);
     } else {
       res.status(404).send({
-        message: `Cannot find Questionnaire with questionnaireID=${questionnaireID_param}.`
+        message: `Cannot find Questionnaire with questionnaireID=ytg.`
       });
     }
   })
