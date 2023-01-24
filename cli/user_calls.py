@@ -25,4 +25,3 @@ def questionnaire(quest_id):
 	else:
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
-##format output
