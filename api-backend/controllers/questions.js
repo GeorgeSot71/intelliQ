@@ -25,13 +25,14 @@ exports.findAllforQuestion = (req, res) => {
         res.json(data);
       } else {
         res.status(404).send({
-          message: `Cannot find Question with qID=${qID_param} that belongs to a questionnaire with questionnaireID=${questionnaireID_param}.`
+          message: `Cannot find Question with qID = ${qID_param} that belongs to a questionnaire with questionnaireID = ${questionnaireID_param}`
         });
       }
     })
     .catch(err => {
       res.status(500).send({
-        message: "Error retrieving Question with qID=" +qID_param + " that belongs to a questionnaire with questionnaireID=" + questionnaireID_param
+        status: "Error retrieving Question with qID = " +qID_param + " that belongs to a questionnaire with questionnaireID = " + questionnaireID_param,
+        reason: err.message
       });
     });
 };

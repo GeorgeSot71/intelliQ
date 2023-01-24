@@ -47,7 +47,10 @@ match args.scope:
 		else:
 			questionnaire(args.questionnaire_id)
 	case "question":
-		print(6)
+		if(args.questionnaire_id==None or args.question_id==None):
+			print("Please specify a questionnaire and a question ID.")
+		else:
+			question(args.questionnaire_id, args.question_id)
 	case "doanswer":
 		print(7)
 	case "getsessionanswers":

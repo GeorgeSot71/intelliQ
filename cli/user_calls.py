@@ -25,3 +25,26 @@ def questionnaire(quest_id):
 	else:
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
+
+def question(questionnaire_id, question_id):
+	try:
+		response = requests.get(base_url+"question/"+questionnaire_id+"/"+question_id, verify = certificate)
+	except requests.exceptions.HTTPError as e:
+		print("HTTP Error from API"+str(e))
+		exit()
+	except requests.exceptions.ConnectionError as e:
+		print("Could not establish a connection to the API\n"+str(e))
+		exit()
+
+	if(response.status_code == 200):
+		print(json.dumps(response.json(), indent=4, ensure_ascii=False))
+	elif(response.status_code == 404):
+		print(response.json()["message"])
+	elif(response.status_code == 500):
+		if(response.json()["status"]):
+			print(response.json()["status"]+"\n"+response.json()["reason"])
+		else:
+			print("Got the following error message which could not be decoded:\n"+response.text)
+	else:
+		print("Got an unexpteced respone code, dumping response\n"+str(response))
+	exit()
