@@ -45,12 +45,13 @@ exports.delete = (req, res) => {
     })
       .then(num => {
         if (num == 1) {
-          res.json({
+          res.status(200).json({
             status: "OK",
           });
         } else {
-          res.json({
-            message: `Something went wrong!Can't delete questionnaire with id=${id}.`
+          res.status(404).json({
+            status: "failed",
+            reason: `Something went wrong! Can't delete questionnaire with id = ${id}. Maybe it doesn't exist or doesn't have any answers!`
           });
         }
       })

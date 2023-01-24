@@ -25,12 +25,12 @@ def healthcheck():
 		if(response.json()["status"]=="OK"):
 			print("Connection with database is up, got the following messag:\n"+response.json()["dbconnection"])
 		else:
-			print("Got an unexpected response, dumping it and terminating\n"+response.text)
+			print("Got an unexpected response, dumping it and terminating\n"+response.content)
 	elif(response.status_code == 500):
 		if(response.json()["status"]=="failed"):
 			print("Connection with database is down with the following configuration and error message:\n"+response.json()["dbconnection"]+"\n"+response.json()["error"])
 		else:
-			print("Got an unexpected response, dumping it and terminating...\n"+response.text)
+			print("Got an unexpected response, dumping it and terminating...\n"+response.content)
 	else:
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
@@ -48,18 +48,19 @@ def resetall():
 	
 	if(response.status_code == 200):
 		if(response.json()["status"]=="OK"):
-			print("Databae reinitialized successfully")
+			print("Database reseted successfully")
 		else:
-			print("Got an unexpected response, dumping it and terminating\n"+response.text)
+			print("Got an unexpected response, dumping it and terminating\n"+response.content)
 	elif(response.status_code == 500):
 		if(response.json()["status"]=="failed"):
-			print("Could not reinitialize database and got the following error message:\n"+response.json()["reason"])
+			print("Could not reset database and got the following error message:\n"+response.json()["reason"])
 		else:
-			print("Got an unexpected response, dumping it and terminating...\n"+response.text)
+			print("Got an unexpected response, dumping it and terminating...\n"+response.content)
 	else:
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
+#implements upload questionnaire call
 def questionnaire_upd(infile):
 	#openfile
 	try:
@@ -84,37 +85,42 @@ def questionnaire_upd(infile):
 		if(response.json()["status"]):
 			print(response.json()["status"])
 		else:
-			print("Got an unexpected response, dumping it and terminating\n"+response.text)
+			print("Got an unexpected response, dumping it and terminating\n"+response.content)
 	elif(response.status_code == 500):
 		if(response.json()["status"]):
 			print("Could not insert questionnaire and got the following error message:\n"+response.json()["reason"])
 		else:
-			print("Got an unexpected response, dumping it and terminating...\n"+response.text)
+			print("Got an unexpected response, dumping it and terminating...\n"+response.content)
 	else:
 			print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
 
-# def resetq(quest_id):
-# 	try:
-# 		response = requests.post(base_url+"resetq/"+quest_id, verify = certificate)
-# 	except requests.exceptions.HTTPError as e:
-# 		print("HTTP Error from API"+str(e))
-# 		exit()
-# 	except requests.exceptions.ConnectionError as e:
-# 		print("Could not establish a connection to the API\n"+str(e))
-# 		exit()
+def resetq(quest_id):
+	try:
+		response = requests.post(base_url+"resetq/"+quest_id, verify = certificate)
+	except requests.exceptions.HTTPError as e:
+		print("HTTP Error from API"+str(e))
+		exit()
+	except requests.exceptions.ConnectionError as e:
+		print("Could not establish a connection to the API\n"+str(e))
+		exit()
 
-# 	if(response.status_code == 200):
-# 		if(response.json()["status"]=="OK"):
-# 			print("Questionnaire with ID "+quest_id+" initialized successfully")
-# 		else:
-# 			print("Got an unexpected response, dumping it and terminating\n"+response.text)
-# 	elif(response.status_code == 500):
-# 		if(response.json()["status"]=="failed"):
-# 			print("Could not reinitialize questionnaire with ID "+quest_id+" and got the following error message:\n"+response.json()["reason"])
-# 		else:
-# 			print("Got an unexpected response, dumping it and terminating...\n"+response.text)
-# 	else:
-# 		print("Got an unexpteced respone code, dumping response\n"+str(response))
-# 	exit()
+	if(response.status_code == 200):
+		if(response.json()["status"]=="OK"):
+			print("Questionnaire with ID "+quest_id+" initialized successfully")
+		else:
+			print("Got an unexpected response, dumping it and terminating\n"+response.text)
+	elif(response.status_code == 404):
+		if(response.json()["status"]=="failed"):
+			print(response.json()["reason"])
+		else:
+			print("Got an unexpected response, dumping it and terminating...\n"+response.text)
+	elif(response.status_code == 500):
+		if(response.json()["status"]=="failed"):
+			print("Could not reinitialize questionnaire with ID "+quest_id+" and got the following error message:\n"+response.json()["reason"])
+		else:
+			print("Got an unexpected response, dumping it and terminating...\n"+response.text)
+	else:
+		print("Got an unexpteced respone code, dumping response\n"+str(response))
+	exit()
