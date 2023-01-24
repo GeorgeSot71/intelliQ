@@ -14,7 +14,9 @@ def questionnaire(quest_id):
 		exit()
 
 	if(response.status_code == 200):
-		print(response.json())
+		print(json.dumps(response.json(), indent=4, ensure_ascii=False))
+	elif(response.status_code == 404):
+		print(response.json()["message"])
 	elif(response.status_code == 500):
 		if(response.json()["message"]):
 			print("Could not receive the questionnaire's info with the following message:\n"+response.json()["message"])
@@ -23,3 +25,4 @@ def questionnaire(quest_id):
 	else:
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
+##format output
