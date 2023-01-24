@@ -41,8 +41,8 @@ def question(questionnaire_id, question_id):
 	elif(response.status_code == 404):
 		print(response.json()["message"])
 	elif(response.status_code == 500):
-		if(response.json()["status"]):
-			print(response.json()["status"]+"\n"+response.json()["reason"])
+		if(response.json()["status"]=="failed"):
+			print(response.json()["reason"])
 		else:
 			print("Got the following error message which could not be decoded:\n"+response.text)
 	else:

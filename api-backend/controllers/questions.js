@@ -31,7 +31,7 @@ exports.findAllforQuestion = (req, res) => {
     })
     .catch(err => {
       res.status(500).send({
-        status: "Error retrieving Question with qID = " +qID_param + " that belongs to a questionnaire with questionnaireID = " + questionnaireID_param,
+        reason: "Error retrieving Question with qID = " +qID_param + " that belongs to a questionnaire with questionnaireID = " + questionnaireID_param + "with the following error: \n"+err.message,
         reason: err.message
       });
     });
