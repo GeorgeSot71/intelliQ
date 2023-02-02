@@ -18,8 +18,7 @@ exports.getsessionanswers = async (req, res) => {
     });
     if(check==null){
       res.status(404).json({
-          status: "Questionnaire or session not found",
-          reason: err.message,
+          status: "Questionnaire or session IDs not found or maybe not associated",
       });
       return;
     }
@@ -27,6 +26,7 @@ exports.getsessionanswers = async (req, res) => {
   catch(err){
     res.status(500).json({
           status: "Internal Server Error",
+          reason: err.message
     });
     return;
   }
@@ -53,7 +53,7 @@ exports.getsessionanswers = async (req, res) => {
   }
   catch(err){
       res.status(500).json({
-          status: "Failed 2",
+          status: "Failed to find the chosen answers related to that questionnaire and session IDs",
           reason: err.message,
       });
       return;
