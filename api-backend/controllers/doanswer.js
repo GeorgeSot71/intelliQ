@@ -26,7 +26,7 @@ exports.doanswer = (req, res) => {
 		})
 		.catch(err => {
 			res.status(500).json({
-				message: "Error inserting answer to databse."
+				message: "Error inserting answer to database."
 			});
 		});
 	}

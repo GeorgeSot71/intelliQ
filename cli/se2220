@@ -52,9 +52,18 @@ match args.scope:
 		else:
 			question(args.questionnaire_id, args.question_id)
 	case "doanswer":
-		print(7)
+		if(args.questionnaire_id==None or args.question_id==None or args.session_id==None or args.option_id==None):
+			print("Please specify a questionnaire, question, session and option ID")
+		else:
+			doanswer(args.questionnaire_id, args.question_id, args.session_id, args.option_id)
 	case "getsessionanswers":
-		print(8)
+		if(args.questionnaire_id==None or args.session_id==None):
+			print("Please specify a questionnaire and a session ID.")
+		else:
+			getsessionanswers(args.questionnaire_id, args.session_id)
 	case "getquestionanswers":
-		print(9)
+		if(args.questionnaire_id==None or args.question_id==None):
+			print("Please specify a questionnaire and a question ID.")
+		else:
+			getquestionanswers(args.questionnaire_id, args.question_id)
 

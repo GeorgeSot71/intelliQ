@@ -3,6 +3,7 @@ import json
 base_url = "https://localhost:9103/intelliq_api/"
 certificate =  "../cert/Soft-Eng22-20.crt"
 
+
 def questionnaire(quest_id):
 	try:
 		response = requests.get(base_url+"questionnaire/"+quest_id, verify = certificate)
@@ -26,6 +27,7 @@ def questionnaire(quest_id):
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
+
 def question(questionnaire_id, question_id):
 	try:
 		response = requests.get(base_url+"question/"+questionnaire_id+"/"+question_id, verify = certificate)
@@ -48,3 +50,43 @@ def question(questionnaire_id, question_id):
 	else:
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
+
+def doanswer(questionnaire_id, question_id, session_id, option_id):
+	try:
+		response = requests.post(base_url+"doanswer/"+questionnaire_id+"/"+question_id+"/"+session_id+"/"+option_id, verify = certificate)
+	except requests.exceptions.HTTPError as e:
+		print("HTTP Error from API"+str(e))
+		exit()
+	except requests.exceptions.ConnectionError as e:
+		print("Could not establish a connection to the API\n"+str(e))
+		exit()
+
+	if(response.status_code == 200):
+		print("Successfully answered\nQuestionnaire_ID: "+questionnaire_id+"\nQuestion_ID: "+question_id+"\nSession_ID: "+session_id+"\nOption_ID"+option_id+"\n")
+	elif(response.status_code in {400,404,500}):
+		print(response.json()["message"])
+		#print(response.json()["message"])
+	else:
+		print("Got an unexpteced respone code, dumping response\n"+str(response))
+	exit()
+
+def getsessionanswers(questionnaire_id, session_id):
+	try:
+		response = requests.get(base_url+"getsessionanswers/"+questionnaire_id+"/"+session_id, verify = certificate)
+	except requests.exceptions.HTTPError as e:
+		print("HTTP Error from API"+str(e))
+		exit()
+	except requests.exceptions.ConnectionError as e:
+		print("Could not establish a connection to the API\n"+str(e))
+		exit()
+	##todo
+
+def getquestionanswers(questionnaire_id, question_id):
+	try:
+		response = requests.get(base_url+"getquestionanswers/"+questionnaire_id+"/"+session_id, verify = certificate)
+	except requests.exceptions.HTTPError as e:
+		print("HTTP Error from API"+str(e))
+		exit()
+	except requests.exceptions.ConnectionError as e:
+		print("Could not establish a connection to the API\n"+str(e))
+		exit()
