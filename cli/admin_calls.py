@@ -1,25 +1,9 @@
-import requests
-import json
+from api_caller import *
 base_url = "https://localhost:9103/intelliq_api/admin/"
-certificate =  "../cert/Soft-Eng22-20.crt"
 
-#debug functio  to print a new request before sendind it out
-def get_raw_request(request):
-    request = request.prepare() if isinstance(request, requests.Request) else request
-    headers = '\r\n'.join(f'{k}: {v}' for k, v in request.headers.items())
-    body = '' if request.body is None else request.body.decode() if isinstance(request.body, bytes) else request.body
-    return f'{request.method} {request.path_url} HTTP/1.1\r\n{headers}\r\n\r\n{body}'
-
-#implements the call to the healthcheck endpoint
 def healthcheck():
-	try:
-		response = requests.get(base_url+"healthcheck", verify = certificate)
-	except requests.exceptions.HTTPError as e:
-		print("HTTP Error from API"+str(e))
-		exit()
-	except requests.exceptions.ConnectionError as e:
-		print("Could not establish a connection to the API\n"+str(e))
-		exit()
+	
+	response = api_request('GET', base_url+"healthcheck")
 
 	if(response.status_code == 200):
 		if(response.json()["status"]=="OK"):
@@ -35,17 +19,10 @@ def healthcheck():
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
-#implements the call to the resetall endpoint
 def resetall():
-	try:
-		response = requests.post(base_url+"resetall", verify = certificate)
-	except requests.exceptions.HTTPError as e:
-		print("HTTP Error from API"+str(e))
-		exit()
-	except requests.exceptions.ConnectionError as e:
-		print("Could not establish a connection to the API\n"+str(e))
-		exit()
-	
+
+	response = api_request('POST', base_url+"resetall")
+
 	if(response.status_code == 200):
 		if(response.json()["status"]=="OK"):
 			print("Database reseted successfully")
@@ -60,7 +37,6 @@ def resetall():
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
-#implements upload questionnaire call
 def questionnaire_upd(infile):
 	#openfile
 	try:
@@ -69,17 +45,8 @@ def questionnaire_upd(infile):
 		print("Could not open file: "+infile+""+" because of the following error:\n"+err.strerror)
 		exit()
 
-	try:
-		response = requests.post(base_url+"questionnaire_upd", files = {'file': input}, verify=certificate)
-		input.close()
-	except requests.exceptions.HTTPError as e:
-		print("HTTP Error from API"+str(e))
-		exit()
-	except requests.exceptions.ConnectionError as e:
-		print("Could not establish a connection to the API\n"+str(e))
-		exit()
-	
-	#print(get_raw_request(response.request))
+	response = api_request('POST',base_url+"questionnaire_upd", to_send = {'file': input})
+	input.close()
 	
 	if(response.status_code == 200):
 		if(response.json()["status"]):
@@ -95,16 +62,9 @@ def questionnaire_upd(infile):
 			print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
-
 def resetq(quest_id):
-	try:
-		response = requests.post(base_url+"resetq/"+quest_id, verify = certificate)
-	except requests.exceptions.HTTPError as e:
-		print("HTTP Error from API"+str(e))
-		exit()
-	except requests.exceptions.ConnectionError as e:
-		print("Could not establish a connection to the API\n"+str(e))
-		exit()
+
+	response = api_request('POST',base_url+"resetq/"+quest_id)
 
 	if(response.status_code == 200):
 		if(response.json()["status"]=="OK"):
