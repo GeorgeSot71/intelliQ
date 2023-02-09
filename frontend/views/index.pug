@@ -1,0 +1,79 @@
+doctype html
+html(lang="en")
+head
+  title = 'intelliQ - Questionnaire Filling'
+  
+  style.
+    body {
+      background-color: #161c23;
+      margin: 0;
+      padding: 0;
+      font-family: futura-pt;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 17px;
+      letter-spacing: .35px;
+      line-height: 1.6em;
+      color: rgba(0,0,0,.81);
+    }
+
+    var{
+      font-size: 0px;
+    }
+
+    h1 {
+        text-align: left;
+        margin: 30px 20px;
+        color: #ffffff;
+    }
+
+    h2 {
+        text-align: center;
+        margin: 30px 0;
+        color: #ffffff;
+    }
+
+    h3 {
+        text-align: center;
+        margin: 30px 0;
+        color: #ffffff;
+    }
+
+    h4 {
+        text-align: center;
+        margin: 30px 0;
+        color: #000000;
+    }
+
+    form {
+        width: 30%;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0px 0px 0px 0px #ccc;
+    }
+
+    label {
+        padding:5px;
+        text-align: left;
+        display: block;
+    }
+
+    input[type="radio"]{
+      vertical-align: middle;
+    }
+
+h1 intelliQ
+h2 Questionnaire Filling
+h3 SoftEng22-20
+var options=#{options};
+form
+  h4 #{qText}
+  ul
+  each val, index in options
+    input#t(type='radio' value=val.optID)
+    label(for='t')= val.opttxt
+  br
+  br
+  input(type='submit' value='Submit')
