@@ -17,9 +17,22 @@ app.get('/intelliq', (req, res) => {
 });
 
 
+const httpsServer = https.createServer({
+  key: fs.readFileSync(path.join(__dirname, '../cert', 'key.pem')),
+  cert: fs.readFileSync(path.join(__dirname, '../cert', 'cert.pem')),
+  ca: fs.readFileSync(path.join(__dirname, '../cert', 'Soft-Eng22-20.crt')),
+}, app);
+
+const httpsAgent = new https.Agent({
+	ca: fs.readFileSync(path.join(__dirname, '../cert', 'Soft-Eng22-20.crt')),
+	keepAlive: false 
+});
+
 app.get('/intelliq_frontend/question/:questionnaireID/:questionID', (req, res) =>{
 
-	axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'')
+	axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
+		httpsAgent: httpsAgent,
+	})
 	.then(response => {
 		console.log(response.data);
 		res.render('index.pug', response.data);
@@ -35,10 +48,7 @@ app.get('/intelliq_frontend/question/:questionnaireID/:questionID', (req, res) =
 
 const httpServer = http.createServer(app);
 
-const httpsServer = https.createServer({
-  key: fs.readFileSync(path.join(__dirname, '../cert', 'key.pem')),
-  cert: fs.readFileSync(path.join(__dirname, '../cert', 'cert.pem'))
-}, app);
+
 
 
 httpsServer.listen(443, () => {

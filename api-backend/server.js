@@ -43,7 +43,8 @@ app.use(express.urlencoded({ extended: true }));
 const sslServer = https.createServer(
     {
         key: fs.readFileSync(path.join(__dirname, '../cert', 'key.pem')),
-        cert: fs.readFileSync(path.join(__dirname, '../cert', 'cert.pem'))
+        cert: fs.readFileSync(path.join(__dirname, '../cert', 'cert.pem')),
+        ca: fs.readFileSync(path.join(__dirname, '../cert', 'Soft-Eng22-20.crt')),
     }, app)
 
 // simple route
