@@ -2,6 +2,7 @@ const db = require("../models");
 const sequelize = db.sequelize;
 var initModels = require("../models/init-models").initModels;
 var models = initModels(sequelize);
+const sendResponse = require('../auxilary/checkSendFormat');
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
@@ -59,5 +60,5 @@ exports.getsessionanswers = async (req, res) => {
       return;
   }
   
-  res.status(200).json(output);
+  return sendResponse(req,res,200,output);
 };

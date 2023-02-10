@@ -2,6 +2,7 @@ const db = require("../models");
 const sequelize = db.sequelize;
 var initModels = require("../models/init-models").initModels;
 var models = initModels(sequelize);
+const sendResponse = require('../auxilary/checkSendFormat');
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
@@ -19,9 +20,16 @@ exports.findAllChosenforQuestion = (req, res) => {
     order: Sequelize.literal('optID')
   })
     .then(data => {
-      if (data) {
-        res.json(data);
-      } else {
+      if(data==null){
+        res.status(404).json({
+            status: "Cannot find answers for this particular question.",
+        });
+        return;
+      }
+      else if (data) {
+        return sendResponse(req,res,200,data);
+      } 
+      else {
         res.status(404).send({
           message: `Cannot find Question with qID=${qID_param} that belongs to a questionnaire with questionnaireID=${questionnaireID_param}.`
         });
