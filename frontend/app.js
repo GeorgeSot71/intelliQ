@@ -28,23 +28,21 @@ const httpsAgent = new https.Agent({
 	keepAlive: false 
 });
 
+//when User starts a questionnaire!!!
+
 app.get('/intelliq_frontend/question/:questionnaireID/:questionID', (req, res) =>{
 
 	axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
 		httpsAgent: httpsAgent,
 	})
 	.then(response => {
-		console.log(response.data);
+		//console.log(response.data);
 		res.render('index.pug', response.data);
 	})
 	.catch(error => {
 	console.log(error);
 	});
 });
-
-
-
-
 
 
 const httpServer = http.createServer(app);

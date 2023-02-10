@@ -8,7 +8,7 @@ head
       background-color: #161c23;
       margin: 0;
       padding: 0;
-      font-family: futura-pt;
+      font-family: monospace;
       font-weight: 400;
       font-style: normal;
       font-size: 17px;
@@ -56,6 +56,7 @@ head
 
     label {
         padding:5px;
+        margin-left: 3px;
         text-align: left;
         display: block;
     }
@@ -65,23 +66,43 @@ head
       margin-top: -1px;
     }
 
-h1 intelliQ
-h2 Questionnaire Filling
-h3 SoftEng22-20
-var options=#{options};
-var qID=#{qID}
-form
-  h4 #{qText}
-  ul
-  each val, index in options
-    if (val.opttxt=="<open string>")
-      label Fill your answer
-      input(type='text', value=answer)
-      br
-    else
-      input(type="radio", name=qID, value=val.optID, checked=answer==val.optID) 
-      | #{val.opttxt}
-      br
-      br
-  br
-  input(type='submit' value='Submit')
+    button{
+      width: 180px;
+      height: 50px;
+      border: none;
+      outline: none;
+      background: #2f2f2f;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 40px;
+      text-align: center;
+      box-shadow: 0 6px 20px -5px rgba(0,0,0,0.4);
+      position: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+body
+  h1 intelliQ
+  h2 Questionnaire Filling
+  h3 SoftEng22-20
+  var message=#{message}
+  var options=#{options};
+  var qID=#{qID}
+  var questionnaireID=#{questionnaireID}
+  form
+    h4 #{qText}
+    ul
+    each val, index in options
+      if (val.opttxt=="<open string>")
+        label Fill your answer
+        input(type='text', value=answer)
+        br
+      else
+        input(type="radio", name=qID, value=val.optID, checked=answer==val.optID) 
+        |   #{val.opttxt}
+        br
+        br
+    h2
+      button(type='button' value="Submit" onclick=answer=1) Next Question
+
+
