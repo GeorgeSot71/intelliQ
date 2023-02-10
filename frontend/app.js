@@ -44,13 +44,10 @@ app.get('/intelliq_frontend/question/:questionnaireID/:questionID', (req, res) =
 
 
 
-//apo edw kai katw doulevei===============================
+
+
 
 const httpServer = http.createServer(app);
-
-
-
-
 httpsServer.listen(443, () => {
     console.log('HTTPS Server running on port 443');
 });

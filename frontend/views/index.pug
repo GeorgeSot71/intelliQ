@@ -1,7 +1,7 @@
 doctype html
 html(lang="en")
 head
-  title = 'intelliQ - Questionnaire Filling'
+  title intelliQ - Questionnaire Filling
   
   style.
     body {
@@ -62,18 +62,26 @@ head
 
     input[type="radio"]{
       vertical-align: middle;
+      margin-top: -1px;
     }
 
 h1 intelliQ
 h2 Questionnaire Filling
 h3 SoftEng22-20
 var options=#{options};
+var qID=#{qID}
 form
   h4 #{qText}
   ul
   each val, index in options
-    input#t(type='radio' value=val.optID)
-    label(for='t')= val.opttxt
-  br
+    if (val.opttxt=="<open string>")
+      label Fill your answer
+      input(type='text', value=answer)
+      br
+    else
+      input(type="radio", name=qID, value=val.optID, checked=answer==val.optID) 
+      | #{val.opttxt}
+      br
+      br
   br
   input(type='submit' value='Submit')
