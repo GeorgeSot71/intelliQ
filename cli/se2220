@@ -45,12 +45,12 @@ match args.scope:
 		if(args.questionnaire_id==None):
 			print("Please specify a questionnaire ID to get information about.")
 		else:
-			questionnaire(args.questionnaire_id)
+			questionnaire(args.questionnaire_id, args.format)
 	case "question":
 		if(args.questionnaire_id==None or args.question_id==None):
 			print("Please specify a questionnaire and a question ID.")
 		else:
-			question(args.questionnaire_id, args.question_id)
+			question(args.questionnaire_id, args.question_id, args.format)
 	case "doanswer":
 		if(args.questionnaire_id==None or args.question_id==None or args.session_id==None or args.option_id==None):
 			print("Please specify a questionnaire, question, session and option ID.")
@@ -60,10 +60,10 @@ match args.scope:
 		if(args.questionnaire_id==None or args.session_id==None):
 			print("Please specify a questionnaire and a session ID.")
 		else:
-			getsessionanswers(args.questionnaire_id, args.session_id)
+			getsessionanswers(args.questionnaire_id, args.session_id, args.format)
 	case "getquestionanswers":
 		if(args.questionnaire_id==None or args.question_id==None):
 			print("Please specify a questionnaire and a question ID.")
 		else:
-			getquestionanswers(args.questionnaire_id, args.question_id)
+			getquestionanswers(args.questionnaire_id, args.question_id, args.format)
 

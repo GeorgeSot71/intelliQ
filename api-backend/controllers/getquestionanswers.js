@@ -22,17 +22,12 @@ exports.findAllChosenforQuestion = (req, res) => {
     .then(data => {
       if(data==null){
         res.status(404).json({
-            status: "Cannot find answers for this particular question.",
+          message: `Cannot find Question with qID=${qID_param} that belongs to a questionnaire with questionnaireID=${questionnaireID_param}, or maybe the question doesn't have any asnwers yet.`
         });
         return;
       }
       else if (data) {
         return sendResponse(req,res,200,data);
-      } 
-      else {
-        res.status(404).send({
-          message: `Cannot find Question with qID=${qID_param} that belongs to a questionnaire with questionnaireID=${questionnaireID_param}.`
-        });
       }
     })
     .catch(err => {
