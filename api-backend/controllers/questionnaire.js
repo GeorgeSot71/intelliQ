@@ -2,6 +2,7 @@ const db = require("../models");
 const sequelize = db.sequelize;
 var initModels = require("../models/init-models").initModels;
 var models = initModels(sequelize);
+const sendResponse = require('../auxilary/checkSendFormat');
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
@@ -24,7 +25,7 @@ exports.showQuestionnaire = (req, res) => {
   })
   .then(data => {
     if (data.length!=0) {
-      res.json(data[0]);
+      return sendResponse(req,res,200,data[0]);
     } else {
       res.status(404).send({
         message: `Cannot find Questionnaire with questionnaireID = ${id}.`
