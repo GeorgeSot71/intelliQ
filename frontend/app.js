@@ -17,6 +17,7 @@ const httpsAgent = new https.Agent({
 	keepAlive: false 
 });
 
+app.use(express.static('public'));
 
 app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
 

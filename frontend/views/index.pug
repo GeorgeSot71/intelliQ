@@ -2,7 +2,7 @@ doctype html
 html(lang="en")
 head
   title intelliQ - Questionnaire Filling
-  
+  script(src='/onclick.js')
   style.
     body {
       background-color: #161c23;
@@ -85,38 +85,20 @@ body
   h1 intelliQ
   h2 Questionnaire Filling
   h3 SoftEng22-20
-  var message=#{message}
-  var options=#{options};
-  var qID=#{qID}
-  var questionnaireID=#{questionnaireID}
-  form
+  form(id="form")
     h4 #{qText}
-    ul
     each val, index in options
       if (val.opttxt=="<open string>")
         label Fill your answer
-        input(type='text', value=answer)
+        input(type='text', name="openanswer", id=val.nextqID)
         br
       else
-        input(type="radio", name=qID, value=val.optID, checked=answer==val.optID) 
+        input(type="radio", name="selector", id=val.optID, value=val.nextqID) 
         |   #{val.opttxt}
         br
         br
     h2
-      button(type='button' value="Submit" onclick='findSelectedAndGoto()') Next Question
+      button(type="submit" value="submit" onclick='findSelectedAndGoto()') Next Question
       script.
-      function findSelectedAndGoto() {
-          var radios = document.getElementsByType('radio');
-          var value;
-          for(var i=0; i<radios.length; i++){
-              if (radios[i].checked) {
-                  // get value, set checked flag or do whatever you need to
-                  value = radios[i].value;    
-              }
-          }
-          div
-          - console.log(value)
-          div
-          location.href="https://localhost/intelliq/question/'+questionnaireID+'/'+value+'";
-      }
-
+        const form = document.getElementById('form');
+        form.addEventListener('submit', findSelectedAndGoto());
