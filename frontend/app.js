@@ -30,14 +30,27 @@ const httpsAgent = new https.Agent({
 
 //when User starts a questionnaire!!!
 
-app.get('/intelliq_frontend/question/:questionnaireID/:questionID', (req, res) =>{
+app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
 
 	axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
 		httpsAgent: httpsAgent,
 	})
 	.then(response => {
-		//console.log(response.data);
+		console.log("Fetched questions and options from questionnaire: "+req.params.questionnaireID+" and question: "+req.params.questionID+" ");
 		res.render('index.pug', response.data);
+	})
+	.catch(error => {
+	console.log(error);
+	});
+});
+
+app.get('/intelliq/:questionnaireID', (req, res) =>{
+
+	axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
+		httpsAgent: httpsAgent,
+	})
+	.then(response => {
+		res.render('landingpage.pug', response.data);
 	})
 	.catch(error => {
 	console.log(error);
