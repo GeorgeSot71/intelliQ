@@ -6,17 +6,6 @@ const fs = require('fs');
 const app = express();
 const axios = require('axios');
 
-
-app.use(express.static(path.join(__dirname, 'public')));
-
-
-
-
-app.get('/intelliq', (req, res) => {
-    //res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-
 const httpsServer = https.createServer({
   key: fs.readFileSync(path.join(__dirname, '../cert', 'key.pem')),
   cert: fs.readFileSync(path.join(__dirname, '../cert', 'cert.pem')),
@@ -28,7 +17,6 @@ const httpsAgent = new https.Agent({
 	keepAlive: false 
 });
 
-//when User starts a questionnaire!!!
 
 app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
 
