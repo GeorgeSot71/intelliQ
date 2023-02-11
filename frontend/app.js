@@ -41,8 +41,7 @@ app.get('/intelliq/:questionnaireID', (req, res) =>{
 			res.render('landingpage.pug', response.data);
 		})
 	.catch(error => {
-		//TODO
-		res.render('404page.pug', req.params.questionnaireID)
+		res.render('404page.pug', {message: "Error 404"})
 	});
 });
 
