@@ -151,25 +151,70 @@ exports.importquestionnaire = async (req, res) => {
 };
 
 exports.statistics = async (req, res) => {
-      //after checks
-      var output = {
-        questionnaireID: req.params.questionnaireID,
-      };
-
-      var key = 'statistics';
-      output[key] = [];
-
+    
     try{
-        const stats = await models.chosens.findAll({
+        //gia na parw ton titlo
+        const questionnaireTitle = await models.questionnaires.findOne({
             where: {
                 questionnaireID: req.params.questionnaireID,
             },
-            attributes: ['optID', [sequelize.fn('count', sequelize.col('optID')), 'Times Selected']],
-            group: ['optID'],
-            raw: true,
-            order: Sequelize.literal('optID'),
+            attributes: ['questionnaireTitle'],
         });
-        output[key]=stats;
+
+        // arxizw na xtizw to json
+        var output = {
+            questionnaireID: req.params.questionnaireID,
+            questionnaireTitle: questionnaireTitle.questionnaireTitle,
+        };
+
+        //lista apo ta questions
+        var key = 'questions';
+        output[key] = [];
+
+        const questions = await models.questions.findAll({
+            where: {
+                questionnaireID: req.params.questionnaireID,
+            },
+            attributes: ['qID', 'qtext'],
+        });
+        var key2 = 'options';
+        output[key][key2] = [];
+        //vale tou mesa ta questions
+        output[key]=questions;
+
+        //o paranomasths
+        const TotalSessionCount = await models.chosens.count({
+            where: {
+                questionnaireID: req.params.questionnaireID,
+            },
+            col: 'sessionID',
+            distinct: true,
+        });
+
+
+
+        /*
+        //ola ta options
+        for (index in output.questions){
+            
+            const OptionCount = await models.chosens.findAll({
+                attributes: [
+                    'optID', 
+                    [sequelize.fn('count', sequelize.col('optID')), 'OptionCount'],
+                ],
+                group: ['optID'],
+                where: {
+                    questionnaireID: req.params.questionnaireID,
+                    qID: output.questions[index].qID,
+                },
+                order: Sequelize.literal('optID'),
+            });
+            
+            //output.questions[index].options=OptionCount;
+            //console.log(OptionCount);
+        }
+        */
+        res.status(200).json(output);
     }
     catch(err){
         res.status(500).json({
@@ -178,6 +223,6 @@ exports.statistics = async (req, res) => {
         });
         return;
     }
-    res.status(200).json(output);
+    //res.status(200).json(total);
 
 };
