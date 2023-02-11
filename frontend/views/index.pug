@@ -103,6 +103,20 @@ body
         br
         br
     h2
-      button(type='button' value="Submit" onclick=answer=1) Next Question
-
+      button(type='button' value="Submit" onclick='findSelectedAndGoto()') Next Question
+      script.
+      function findSelectedAndGoto() {
+          var radios = document.getElementsByType('radio');
+          var value;
+          for(var i=0; i<radios.length; i++){
+              if (radios[i].checked) {
+                  // get value, set checked flag or do whatever you need to
+                  value = radios[i].value;    
+              }
+          }
+          div
+          - console.log(value)
+          div
+          location.href="https://localhost/intelliq/question/'+questionnaireID+'/'+value+'";
+      }
 
