@@ -55,11 +55,7 @@ def doanswer(questionnaire_id, question_id, session_id, option_id):
 
 def getsessionanswers(questionnaire_id, session_id, format="json"):
 	
-	if(format=="csv"):
-		print("Unfortunately, we have not yet found a way to implement the transition fromm json to csv for this endpoint")
-		exit()
-
-	response = api_request('GET',base_url+"getsessionanswers/"+questionnaire_id+"/"+session_id)
+	response = api_request('GET',base_url+"getsessionanswers/"+questionnaire_id+"/"+session_id+"?format="+format)
 	
 	if(response.status_code == 200):
 		if(format=="json"):

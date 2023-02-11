@@ -59,6 +59,5 @@ exports.getsessionanswers = async (req, res) => {
       });
       return;
   }
-  
-  return sendResponse(req,res,200,output);
+  return sendResponse(req,res,200,[output]);
 };
