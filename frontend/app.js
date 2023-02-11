@@ -38,10 +38,11 @@ app.get('/intelliq/:questionnaireID', (req, res) =>{
 		httpsAgent: httpsAgent,
 	})
 	.then(response => {
-		res.render('landingpage.pug', response.data);
-	})
+			res.render('landingpage.pug', response.data);
+		})
 	.catch(error => {
-	console.log(error);
+		//TODO
+		res.render('404page.pug', req.params.questionnaireID)
 	});
 });
 
