@@ -19,8 +19,21 @@ const httpsAgent = new https.Agent({
 
 app.use(express.static('public'));
 
-app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
+//get statistics
+app.get('/intelliq/statistics/:questionnaireID', (req, res) =>{
+	axios.get('https://localhost:9103/intelliq_api/admin/getstatistics/'+req.params.questionnaireID+'', {
+		httpsAgent: httpsAgent,
+	})
+	.then(response => {
+		res.render('statistics.pug', response.data);
+	})
+	.catch(error => {
+		res.render('404page.pug', {message: "Error 404"})
+	});
+});
 
+//get question data
+app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
 	axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
 		httpsAgent: httpsAgent,
 	})
@@ -29,23 +42,22 @@ app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
 		res.render('index.pug', response.data);
 	})
 	.catch(error => {
-	console.log(error);
+		console.log(error);
 	});
 });
 
+//get questionnaire landing page
 app.get('/intelliq/:questionnaireID', (req, res) =>{
-
 	axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
 		httpsAgent: httpsAgent,
 	})
 	.then(response => {
-			res.render('landingpage.pug', response.data);
-		})
+		res.render('landingpage.pug', response.data);
+	})
 	.catch(error => {
 		res.render('404page.pug', {message: "Error 404"})
 	});
 });
-
 
 const httpServer = http.createServer(app);
 httpsServer.listen(443, () => {

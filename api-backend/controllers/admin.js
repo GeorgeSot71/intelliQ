@@ -219,7 +219,7 @@ exports.statistics = async (req, res) => {
                 output.questions[i].options[j]={
                     optID: OptionCount[j].optID,
                     Count: (OptionCount[j]).Count,
-                    Percentage: ((OptionCount[j]).Count)/(TotalSessionCount), 
+                    Percentage: (((OptionCount[j]).Count)/(TotalSessionCount))*100, 
                     opttxt: "",
                 };
             }
