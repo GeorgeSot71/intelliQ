@@ -63,17 +63,43 @@ app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 	});
 });
 
+
 //get afterSubmit
 app.get('/intelliq/afterSubmit', (req, res) =>{
 	res.render('afterSubmit.pug', {status: req.query.status});
 });
 
 // vale tis apantiseis mesa kai redirect to submit page
-app.post('/intelliq/addanswers/:questionnaireID', async (req, res) =>{
-	console.log(req.params.questionnaireID);
-	console.log((req.body));
-	res.sendStatus(200);
-});
+app.post('/intelliq/addanswers/:questionnaireID', async(req, res) =>{
+		try{
+			session_id = Math.random().toString(36).substring(2,6);
+			for (i in req.body.answers) {
+				const qID = i;
+				const option_ontextmerged = req.body.answers[i]; //eg. P00TXT,answersample if
+				if(option_ontextmerged.split(",")[0].endsWith("TXT")){
+					const answertext = option_ontextmerged.split(",")[1]; // eg. answersample
+					const option_id = option_ontextmerged.split(",")[0];
+					await axios.post('https://localhost:9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_id+'?answertext='+answertext+'',{}, {
+						httpsAgent: httpsAgent,
+					});
+				}
+				else{
+					await axios.post('https://localhost:9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_ontextmerged+'',{}, {
+						httpsAgent: httpsAgent,
+					});
+				}
+			}
+			res.sendStatus(200);
+		}
+		catch(error){
+			console.log(error.message);
+			res.status(500).json({
+				status: "Failed",
+				reason: error.message,  
+			});
+			return;
+		}
+	});
 
 const httpServer = http.createServer(app);
 httpsServer.listen(443, () => {
