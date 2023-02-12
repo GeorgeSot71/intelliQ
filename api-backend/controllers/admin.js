@@ -7,6 +7,8 @@ var models = initModels(sequelize);
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
+// healthcheck function through sequelize.authenticate checks 
+// if we have a succesful connection with database or something went wrong about this
 exports.healthcheck = (req, res) => {
 	let connectionString =
 		'dialect='+
@@ -37,6 +39,8 @@ exports.healthcheck = (req, res) => {
     });
 };
 
+// delete function deletes through destroy from sequelize all chosens answers 
+//from a specified ,by path parameters, questionnaire
 exports.delete = (req, res) => {
     const id = req.params.questionnaireID;
   
@@ -63,8 +67,9 @@ exports.delete = (req, res) => {
       });
 };
 
-//george
-//it works --> empties all tables questionnaires, questions (through CASCADE), options (through CASCADE), chosens (through CASCADE)
+
+//resetall function empties through destroy all tables :
+//questionnaires,questions (through CASCADE), options (through CASCADE), chosens (through CASCADE)
 exports.resetall = (req, res) => {
   
     models.questionnaires.destroy({
@@ -84,13 +89,15 @@ exports.resetall = (req, res) => {
 };
 
 
-//it works!!!
+// importquestionnaire function imports a questionnaire with all its questions and answers in database
+// we use the concept of transaction.
+// if something goes wrong during the importing, we use transaction to rollback
+// so that we don't have half-completed questionnaires in our database
 exports.importquestionnaire = async (req, res) => {
     const file = req.file
     const jsonData = JSON.parse(file.buffer.toString());
     const questionnaireID = jsonData.questionnaireID; // gia na thimate to questionnaireid sto questions table
 
-    console.log("this raaaaan!!!\n");
     try{
         const result = await sequelize.transaction(async (t) => {
             await models.questionnaires.create({
@@ -150,12 +157,15 @@ exports.importquestionnaire = async (req, res) => {
     }
 };
 
+// statistics function is used to extract statistics in each question for a particular questionnaire
+// we divide the number of times an answer has been chosen with the total number of users
+// (different sessionID) that have answered the questionnaire.
 exports.statistics = async (req, res) => {
     
     try{
 
         //kanw prwta ola ta queries kai meta xtizw to json opws to thelw...
-        //gia na parw ton titlo
+        //this is for taking the title of questionnaire
         const questionnaireTitle = await models.questionnaires.findOne({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -245,7 +255,7 @@ exports.statistics = async (req, res) => {
     }
     catch(err){
         res.status(500).json({
-            status: "Failed to retrive statistics",
+            status: "Failed to retrieve statistics",
             reason: err.message,  
         });
         return;
