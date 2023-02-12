@@ -38,12 +38,36 @@ function findSelectedAndGoto() {
           else {
             return;
           }
-          console.log(new_url);
+
           location.href = new_url;   
         }
 
-        function post_to_server() {
-          console.log("got to end");
-          //send post request to web endpoint
-          //clear storage
-        }
+function post_to_server() {
+  //send post request to web endpoint
+
+  fetch('https://localhost/intelliq/addanswers/'+document.URL.split('/').slice(-2,-1), {
+    method: 'POST',
+    headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      "answers": window.sessionStorage,
+      "length": window.sessionStorage.length,
+    })
+  })
+  .then(response => {
+    if(response.status==200) {
+      location.href = "https://localhost/intelliq/afterSubmit?status=success"
+    }
+    else {
+      location.href = "https://localhost/intelliq/afterSubmit?status=failed"
+    }
+
+  })
+  .catch(error => {
+    console.log(error);
+    //goto error submitting page
+    location.href = "https://localhost/intelliq/afterSubmit?status=failed"
+  });
+}
