@@ -61,7 +61,14 @@ app.get('/intelliq/:questionnaireID', (req, res) =>{
 
 //get afterSubmit
 app.get('/intelliq/afterSubmit', (req, res) =>{
-	res.render('afterSubmit.pug', {status: req.query.status});
+	if(req.query.status=="success" || req.query.status=="failed"){
+		res.render('afterSubmit.pug', {status: req.query.status});
+	}
+	else{
+		res.status(400).json({
+			message: "Bad Request!!"
+		});
+	}
 });
 
 const httpServer = http.createServer(app);
