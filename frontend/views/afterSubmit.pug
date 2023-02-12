@@ -85,11 +85,16 @@ body
   h1 intelliQ
   if(status=="success")
     h2 Your answers have beeen imported successfully.
-  else
+  else if(status=="failed")
     h2 Something went wrong with the importing.
-  h3 SoftEng22-20
-  form 
-  if(status=="success")
-    h4 Thanks you for Submitting! Your help was important for us.
   else
-    h4 If you want, please try again.
+    h2 Bad Request
+  h3 SoftEng22-20
+  
+  form 
+    if(status=="success")
+      h4 Thanks you for Submitting! Your help was important for us.
+    else if(status=="failed")
+      h4 If you want, please try again.
+    else
+      h4 You try to do something illegal!

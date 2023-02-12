@@ -33,7 +33,7 @@ app.get('/intelliq/statistics/:questionnaireID', (req, res) =>{
 });
 
 //get question data
-app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
+app.get('/intelliq/fill/:questionnaireID/:questionID', (req, res) =>{
 	axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
 		httpsAgent: httpsAgent,
 	})
@@ -47,7 +47,7 @@ app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
 });
 
 //get questionnaire landing page
-app.get('/intelliq/:questionnaireID', (req, res) =>{
+app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 	axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
 		httpsAgent: httpsAgent,
 	})
@@ -61,14 +61,7 @@ app.get('/intelliq/:questionnaireID', (req, res) =>{
 
 //get afterSubmit
 app.get('/intelliq/afterSubmit', (req, res) =>{
-	if(req.query.status=="success" || req.query.status=="failed"){
-		res.render('afterSubmit.pug', {status: req.query.status});
-	}
-	else{
-		res.status(400).json({
-			message: "Bad Request!!"
-		});
-	}
+	res.render('afterSubmit.pug', {status: req.query.status});
 });
 
 const httpServer = http.createServer(app);
