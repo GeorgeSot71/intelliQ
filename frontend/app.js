@@ -17,6 +17,7 @@ const httpsAgent = new https.Agent({
 	keepAlive: false 
 });
 
+app.use(express.json());
 app.use(express.static('public'));
 
 //get statistics
@@ -62,6 +63,12 @@ app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 //get afterSubmit
 app.get('/intelliq/afterSubmit', (req, res) =>{
 	res.render('afterSubmit.pug', {status: req.query.status});
+});
+
+// vale tis apantiseis mesa kai redirect to submit page
+app.post('/intelliq/addanswers/:questionnaireID', async (req, res) =>{
+	console.log(req.params.questionnaireID);
+	console.log((req.body));
 });
 
 const httpServer = http.createServer(app);
