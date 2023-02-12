@@ -1,0 +1,249 @@
+{
+	"questionnaireID": "QQ001",
+	"questionnaireTitle": "Questionnaire about Environment",
+	"keywords": [
+		"forest",
+		"water",
+		"electric"
+	],
+	"questions": [
+		{
+			"qID": "P00_2",
+			"qtext": "Ποιο είναι το mail σας;",
+			"required": "FALSE",
+			"type": "profile",
+			"options": [
+				{
+					"optID": "P00_2TXT",
+					"opttxt": "<open string>",
+					"nextqID": "P01_2"
+				}
+			]
+		},
+		{
+			"qID": "P01_2",
+			"qtext": "Ποια είναι η ηλικία σας;",
+			"required": "TRUE",
+			"type": "profile",
+			"options": [
+				{
+					"optID": "P01A1_2",
+					"opttxt": "<30",
+					"nextqID": "Q01_2"
+				},
+				{
+					"optID": "P01A2_2",
+					"opttxt": "30-50",
+					"nextqID": "Q01_2"
+				},
+				{
+					"optID": "P01A3_2",
+					"opttxt": "50-70",
+					"nextqID": "Q01_2"
+				},
+				{
+					"optID": "P01A4_2",
+					"opttxt": ">70",
+					"nextqID": "Q01_2"
+				}
+			]
+		},
+		{
+			"qID": "Q01_2",
+			"qtext": "Πως πιστεύετε είναι η σημερινή κατάσταση στο περιβάλλον;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q01A1_2",
+					"opttxt": "Εξαιρετική,δεν υπάρχει κανένα πρόβλημα",
+					"nextqID": "Q04_2"
+				},
+				{
+					"optID": "Q01A2_2",
+					"opttxt": "Μέτρια, υπάρχουν κάποια λίγα προβλήματα",
+					"nextqID": "Q02_2"
+				},
+				{
+					"optID": "Q01A3_2",
+					"opttxt": "Κάκιστη,υπάρχουν πολλά προβλήματα",
+					"nextqID": "Q02_2"
+				}
+			]
+		},
+		{
+			"qID": "Q02_2",
+			"qtext": "Γνωρίζετε παραδείγματα περιβαλλοντικών προβλημάτων;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q02A1_2",
+					"opttxt": "Ναι",
+					"nextqID": "Q03_2"
+				},
+				{
+					"optID": "Q02A2_2",
+					"opttxt": "Οχι",
+					"nextqID": "Q04_2"
+				}
+			]
+		},
+		{
+			"qID": "Q03_2",
+			"qtext": "Ποιο θεωρείτε το μεγαλύτερο περιβαλλοντικό πρόβλημα του πλανήτη;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q03A1_2",
+					"opttxt": "Τρύπα του Οζοντος",
+					"nextqID": "Q04_2"
+				},
+				{
+					"optID": "Q03A2_2",
+					"opttxt": "Αποψίλωση/Καταστροφή των δασών",
+					"nextqID": "Q04_2"
+				},
+				{
+					"optID": "Q03A3_2",
+					"opttxt": "Τοξικά απόβλητα",
+					"nextqID": "Q04_2"
+				}
+			]
+		},
+		{
+			"qID": "Q04_2",
+			"qtext": "Ανακυκλώνετε τα απορρίματα σας",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q04A1_2",
+					"opttxt": "Ναι",
+					"nextqID": "Q05_2"
+				},
+				{
+					"optID": "Q04A2_2",
+					"opttxt": "Οχι",
+					"nextqID": "Q06_2"
+				}
+			]
+		},
+		{
+			"qID": "Q05_2",
+			"qtext": "Με δεδομένο ότι απαντήσατε [*Q04A1] στην ερώτηση [*Q04]: Χρησιμοποιείται όλα τα είδη κάδων ανακύκλωσης;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q05A1_2",
+					"opttxt": "Μόνο τον μπλέ",
+					"nextqID": "Q06_2"
+				},
+				{
+					"optID": "Q05A2_2",
+					"opttxt": "Μπλε και κίτρινο",
+					"nextqID": "Q06_2"
+				},
+				{
+					"optID": "Q05A3_2",
+					"opttxt": "Όλους",
+					"nextqID": "Q06_2"
+				}
+			]
+		},
+		{
+			"qID": "Q06_2",
+			"qtext": "Σε περίπτωση που αγοράζατε μια νέα ηλεκτρική συσκεύη για το σπίτι σας,ποια συσκευή θα αγοράζατε αναφορικά με την υπερθέρμανση του πλανήτη;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q06A1_2",
+					"opttxt": "Ενεργειακού τύπου C",
+					"nextqID": "Q07_2"
+				},
+				{
+					"optID": "Q06A2_2",
+					"opttxt": "Ενεργειακού τύπου Α+",
+					"nextqID": "Q07_2"
+				},
+				{
+					"optID": "Q06A3_2",
+					"opttxt": "Τη φθηνότερη συσκευή",
+					"nextqID": "Q07_2"
+				}
+			]
+		},
+		{
+			"qID": "Q07_2",
+			"qtext": "Χρησιμοποιείται Μεσα Μαζικής Μεταφοράς;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q07A1_2",
+					"opttxt": "Σπάνια - καθόλου",
+					"nextqID": "Q09_2"
+				},
+				{
+					"optID": "Q07A2_2",
+					"opttxt": "Περιστασιακά",
+					"nextqID": "Q08_2"
+				},
+				{
+					"optID": "Q07A3_2",
+					"opttxt": "Τακτικά",
+					"nextqID": "Q08_2"
+				}
+			]
+		},
+		{
+			"qID": "Q08_2",
+			"qtext": "Ποιο μέσο μεταφοράς χρησιμοποιείται κατα κύριο λόγο;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q08A1_2",
+					"opttxt": "Λεωφορείο",
+					"nextqID": "Q09_2"
+				},
+				{
+					"optID": "Q08A2_2",
+					"opttxt": "Μετρό",
+					"nextqID": "Q09_2"
+				},
+				{
+					"optID": "Q08A3_2",
+					"opttxt": "Τραμ",
+					"nextqID": "Q09_2"
+				}
+			]
+		},
+		{
+			"qID": "Q09_2",
+			"qtext": "Πόσο αισιόδοξοι είστε για το μέλλον αναφορικά με την περιβαλλοντική κατάσταση;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q09A1_2",
+					"opttxt": "Καθόλου",
+					"nextqID": "-"
+				},
+				{
+					"optID": "Q09A2_2",
+					"opttxt": "Λίγο",
+					"nextqID": "-"
+				},
+				{
+					"optID": "Q09A3_2",
+					"opttxt": "Πολύ",
+					"nextqID": "-"
+				}
+			]
+		}
+	]
+}

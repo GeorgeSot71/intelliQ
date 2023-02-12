@@ -1,0 +1,224 @@
+{
+	"questionnaireID": "QQ003",
+	"questionnaireTitle": "Questionnaire about road safety",
+	"keywords": [
+		"speed",
+		"helmet",
+		"rules"
+	],
+	"questions": [
+		{
+			"qID": "P00_3",
+			"qtext": "Ποιο είναι το mail σας;",
+			"required": "FALSE",
+			"type": "profile",
+			"options": [
+				{
+					"optID": "P00_3TXT",
+					"opttxt": "<open string>",
+					"nextqID": "P01_3"
+				}
+			]
+		},
+		{
+			"qID": "P01_3",
+			"qtext": "Ποια είναι η ηλικία σας;",
+			"required": "TRUE",
+			"type": "profile",
+			"options": [
+				{
+					"optID": "P01A1_3",
+					"opttxt": "<30",
+					"nextqID": "Q01_3"
+				},
+				{
+					"optID": "P01A2_3",
+					"opttxt": "30-50",
+					"nextqID": "Q01_3"
+				},
+				{
+					"optID": "P01A3_3",
+					"opttxt": "50-70",
+					"nextqID": "Q01_3"
+				},
+				{
+					"optID": "P01A4_3",
+					"opttxt": ">70",
+					"nextqID": "Q01_3"
+				}
+			]
+		},
+		{
+			"qID": "Q01_3",
+			"qtext": "Έχετε δίπλωμα οδήγησης;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q01A1_3",
+					"opttxt": "Ναι",
+					"nextqID": "Q02_3"
+				},
+				{
+					"optID": "Q01A2_3",
+					"opttxt": "Όχι",
+					"nextqID": "Q03_3"
+				}
+			]
+		},
+		{
+			"qID": "Q02_3",
+			"qtext": "Οδηγείτε μηχανή ή αυτοκίνητο;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q02A1_3",
+					"opttxt": "Αυτοκίνητο",
+					"nextqID": "Q04_3"
+				},
+				{
+					"optID": "Q02A2_3",
+					"opttxt": "Μηχανή",
+					"nextqID": "Q03_3"
+				}
+			]
+		},
+		{
+			"qID": "Q03_3",
+			"qtext": "Όταν επιβαίνεται σε μηχανάκι χρησιμοποιείται κράνος;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q03A1_3",
+					"opttxt": "Πάντα",
+					"nextqID": "Q04_3"
+				},
+				{
+					"optID": "Q03A2_3",
+					"opttxt": "Όποτε το θυμηθώ",
+					"nextqID": "Q04_3"
+				},
+				{
+					"optID": "Q03A3_3",
+					"opttxt": "Σπάνια-Καθόλου",
+					"nextqID": "Q04_3"
+				}
+			]
+		},
+		{
+			"qID": "Q04_3",
+			"qtext": "Έχετε μετακινηθεί από οδηγό ή εχετέ οδηγήσει ο ίδιος οδηγήσει υπό την επήρεια αλκοόλ;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q04A1_3",
+					"opttxt": "Ναι",
+					"nextqID": "Q05_3"
+				},
+				{
+					"optID": "Q04A2_3",
+					"opttxt": "Οχι",
+					"nextqID": "Q06_3"
+				}
+			]
+		},
+		{
+			"qID": "Q05_3",
+			"qtext": "Με δεδομένο ότι απαντήσατε Ναι στην ερώτηση [*Q04]: Θα το ξανακάνατε;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q05A1_3",
+					"opttxt": "Ναι",
+					"nextqID": "Q06_3"
+				},
+				{
+					"optID": "Q05A2_3",
+					"opttxt": "Όχι",
+					"nextqID": "Q06_3"
+				}
+			]
+		},
+		{
+			"qID": "Q06_3",
+			"qtext": "Μιλάτε στο κινητό όταν οδηγείτε;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q06A1_3",
+					"opttxt": "Ναι",
+					"nextqID": "Q07_3"
+				},
+				{
+					"optID": "Q06A2_3",
+					"opttxt": "Οχι",
+					"nextqID": "Q07_3"
+				}
+			]
+		},
+		{
+			"qID": "Q07_3",
+			"qtext": "Συμφωνείται με τους οδικούς κανονισμούς της Ελλάδας;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q07A1_3",
+					"opttxt": "Είναι αυστηροί",
+					"nextqID": "P08_3"
+				},
+				{
+					"optID": "Q07A2_3",
+					"opttxt": "Είναι μια χαρά",
+					"nextqID": "Q09"
+				},
+				{
+					"optID": "Q07A3_3",
+					"opttxt": "Χρειάζονται βελτίωση",
+					"nextqID": "P08_3"
+				}
+			]
+		},
+		{
+			"qID": "P08_3",
+			"qtext": "Τι θα αλλάζεται στους οδικούς νόμους της χώρας;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "P08_3TXT",
+					"opttxt": "<open string>",
+					"nextqID": "Q09_3"
+				}
+			]
+		},
+		{
+			"qID": "Q09_3",
+			"qtext": "Πως πιστεύετε θα κινηθεί στο μέλλον ο αριθμός των τροχαίων ατυχημάτων στη χώρα μας;",
+			"required": "TRUE",
+			"type": "question",
+			"options": [
+				{
+					"optID": "Q09A1_3",
+					"opttxt": "Θα αυξηθεί",
+					"nextqID": "-"
+				},
+				{
+					"optID": "Q09A2_3",
+					"opttxt": "Θα μειωθεί",
+					"nextqID": "-"
+				},
+				{
+					"optID": "Q09A3_3",
+					"opttxt": "Δεν θα αλλάξει",
+					"nextqID": "-"
+				}
+			]
+		}
+	]
+}

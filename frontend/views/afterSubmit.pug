@@ -1,0 +1,95 @@
+doctype html
+html(lang="en")
+head
+  title intelliQ - Questionnaire Filling
+  
+  style.
+    body {
+      background-color: #161c23;
+      margin: 0;
+      padding: 0;
+      font-family: monospace;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 17px;
+      letter-spacing: .35px;
+      line-height: 1.6em;
+      color: rgba(0,0,0,.81);
+    }
+
+    var{
+      font-size: 0px;
+    }
+
+    h1 {
+        text-align: left;
+        margin: 30px 20px;
+        color: #ffffff;
+    }
+
+    h2 {
+        text-align: center;
+        margin: 30px 0;
+        color: #ffffff;
+    }
+
+    h3 {
+        text-align: center;
+        margin: 30px 0;
+        color: #ffffff;
+    }
+
+    h4 {
+        text-align: center;
+        margin: 30px 0;
+        color: #000000;
+    }
+
+    form {
+        width: 30%;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0px 0px 0px 0px #ccc;
+    }
+
+    label {
+        padding:5px;
+        margin-left: 3px;
+        text-align: left;
+        display: block;
+    }
+
+    input[type="radio"]{
+      vertical-align: middle;
+      margin-top: -1px;
+    }
+
+    button{
+      width: 180px;
+      height: 50px;
+      border: none;
+      outline: none;
+      background: #2f2f2f;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 40px;
+      text-align: center;
+      box-shadow: 0 6px 20px -5px rgba(0,0,0,0.4);
+      position: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+body
+  h1 intelliQ
+  if(status=="success")
+    h2 Your answers have beeen imported successfully.
+  else
+    h2 Something went wrong with the importing.
+  h3 SoftEng22-20
+  form 
+  if(status=="success")
+    h4 Thanks you for Submitting! Your help was important for us.
+  else
+    h4 If you want, please try again.
