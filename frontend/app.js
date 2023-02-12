@@ -42,7 +42,7 @@ app.get('/intelliq/:questionnaireID/:questionID', (req, res) =>{
 		res.render('index.pug', response.data);
 	})
 	.catch(error => {
-		console.log(error);
+		res.render('404page.pug', {missing: "question"})
 	});
 });
 
@@ -55,8 +55,13 @@ app.get('/intelliq/:questionnaireID', (req, res) =>{
 		res.render('landingpage.pug', response.data);
 	})
 	.catch(error => {
-		res.render('404page.pug', {message: "Error 404"})
+		res.render('404page.pug', {missing: "questionnaire"})
 	});
+});
+
+//get afterSubmit
+app.get('/intelliq/afterSubmit', (req, res) =>{
+	res.render('afterSubmit.pug', {status: req.query.status});
 });
 
 const httpServer = http.createServer(app);
