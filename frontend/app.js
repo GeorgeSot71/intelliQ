@@ -59,6 +59,11 @@ app.get('/intelliq/:questionnaireID', (req, res) =>{
 	});
 });
 
+//get afterSubmit
+app.get('/intelliq/afterSubmit', (req, res) =>{
+	res.render('afterSubmit.pug', {status: req.query.status});
+});
+
 const httpServer = http.createServer(app);
 httpsServer.listen(443, () => {
     console.log('HTTPS Server running on port 443');
