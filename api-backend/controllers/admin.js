@@ -153,6 +153,8 @@ exports.importquestionnaire = async (req, res) => {
 exports.statistics = async (req, res) => {
     
     try{
+
+        //kanw prwta ola ta queries kai meta xtizw to json opws to thelw...
         //gia na parw ton titlo
         const questionnaireTitle = await models.questionnaires.findOne({
             where: {
@@ -161,27 +163,13 @@ exports.statistics = async (req, res) => {
             attributes: ['questionnaireTitle'],
         });
 
-        // arxizw na xtizw to json
-        var output = {
-            questionnaireID: req.params.questionnaireID,
-            questionnaireTitle: questionnaireTitle.questionnaireTitle,
-        };
-
-        //lista apo ta questions
-        var key = 'questions';
-        output[key] = [];
-
         const questions = await models.questions.findAll({
             where: {
                 questionnaireID: req.params.questionnaireID,
             },
             attributes: ['qID', 'qtext'],
         });
-        var key2 = 'options';
-        output[key][key2] = [];
-        //vale tou mesa ta questions
-        output[key]=questions;
-
+        
         //o paranomasths
         const TotalSessionCount = await models.chosens.count({
             where: {
@@ -191,29 +179,68 @@ exports.statistics = async (req, res) => {
             distinct: true,
         });
 
-
-
-        /*
-        //ola ta options
-        for (index in output.questions){
+    
             
+        // =========================ARXIZW TO XTISIMO======================
+
+        // arxizw na xtizw to json
+        var output = {
+            questionnaireID: req.params.questionnaireID,
+            questionnaireTitle: questionnaireTitle.questionnaireTitle,
+            questions: [],
+        };
+
+        //vale tou mesa ta questions
+        for(i in questions){
+            output.questions[i]={
+                qID: questions[i].qID,
+                qtext: questions[i].qtext,
+                options: [],
+            };
+        }
+        
+        //pare ta count
+        for(i in questions){
             const OptionCount = await models.chosens.findAll({
                 attributes: [
-                    'optID', 
-                    [sequelize.fn('count', sequelize.col('optID')), 'OptionCount'],
+                    'optID',
+                    [sequelize.fn('count', sequelize.col('optID')), 'Count'],
                 ],
                 group: ['optID'],
+                raw: true,
                 where: {
                     questionnaireID: req.params.questionnaireID,
-                    qID: output.questions[index].qID,
+                    qID: output.questions[i].qID,
                 },
                 order: Sequelize.literal('optID'),
             });
-            
-            //output.questions[index].options=OptionCount;
-            //console.log(OptionCount);
+
+            for(j in OptionCount){                
+                output.questions[i].options[j]={
+                    optID: OptionCount[j].optID,
+                    Count: (OptionCount[j]).Count,
+                    Percentage: ((OptionCount[j]).Count)/(TotalSessionCount), 
+                    opttxt: "",
+                };
+            }
         }
-        */
+
+        //pare tous titlous twn options
+        for(i in questions){
+            for(j in output.questions[i].options){
+
+                const OptionText = await models.options.findOne({
+                    attributes: ['opttxt'],
+                    where: {
+                        qID: output.questions[i].qID,
+                        optID: output.questions[i].options[j].optID,
+                    },
+                });
+
+                output.questions[i].options[j].opttxt=OptionText.opttxt;
+            }
+        }
+        
         res.status(200).json(output);
     }
     catch(err){
@@ -223,6 +250,4 @@ exports.statistics = async (req, res) => {
         });
         return;
     }
-    //res.status(200).json(total);
-
 };
