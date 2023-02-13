@@ -140,13 +140,13 @@ app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>
 		};
 
 		//for every question call axios to get qText and opttxt
-		for(i in getsessionanswers.data[0].answers){
-			const getquestionwithoptions = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+getsessionanswers.data[0].answers[i].qID+'', {
+		for(i in getsessionanswers.data.answers){
+			const getquestionwithoptions = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+getsessionanswers.data.answers[i].qID+'', {
 				httpsAgent: httpsAgent,
 			});
 			//build json
 			for(j in getquestionwithoptions.data.options){
-				if(getsessionanswers.data[0].answers[i].optID==getquestionwithoptions.data.options[j].optID){
+				if(getsessionanswers.data.answers[i].optID==getquestionwithoptions.data.options[j].optID){
 
 					// call axios to get openstring answer
 					const getanswer_text = await axios.get('https://localhost:9103/intelliq_api/getanswertext/'+req.params.questionnaireID+'/'+req.params.sessionid+'/'+getquestionwithoptions.data.options[j].optID+'', {

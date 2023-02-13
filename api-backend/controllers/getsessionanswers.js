@@ -59,5 +59,11 @@ exports.getsessionanswers = async (req, res) => {
       });
       return;
   }
-  return sendResponse(req,res,200,[output]);
+  if(req.query.format=='csv'){
+    return sendResponse(req,res,200,[output]);
+  }
+  else{
+    res.status(200).json(output);
+  }
+  
 };
