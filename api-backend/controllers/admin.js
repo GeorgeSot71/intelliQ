@@ -138,7 +138,8 @@ exports.importquestionnaire = async (req, res) => {
         });
         
         res.status(200).json({
-          status: "The questionnaire has been imported successfully"
+          status: "The questionnaire has been imported successfully",
+          questionnaire_id: questionnaireID 
         });
     }
     catch(error){

@@ -51,6 +51,8 @@ def questionnaire_upd(infile):
 	if(response.status_code == 200):
 		if(response.json()["status"]):
 			print(response.json()["status"])
+			print("Questionnaire is up and can be answered through the following link:\nhttps://localhost/intelliq/start/"+response.json()["questionnaire_id"])
+			print("Statistics about its answers can be viewed from:\nhttps://localhost/intelliq/statistics/"+response.json()["questionnaire_id"])
 		else:
 			print("Got an unexpected response, dumping it and terminating\n"+response.content)
 	elif(response.status_code == 500):

@@ -4,6 +4,7 @@ from sys import argv, path
 from admin_calls import *
 from user_calls import *
 
+#if called without arguments
 if (len(argv) < 2):
     try:
         with open("./.welcome.txt", "r") as fileOut:
@@ -12,6 +13,7 @@ if (len(argv) < 2):
     except IOError:
         print("Could not open help file!")
 
+#define command line arguments
 parser = argparse.ArgumentParser()
 available_scopes = ['healthcheck', 'resetall', 'questionnaire_upd', 'resetq',
                     'questionnaire', 'question', 'doanswer', 'getsessionanswers', 'getquestionanswers']
@@ -26,6 +28,7 @@ parser.add_argument('--format', choices=['csv', 'json'])
 
 args = parser.parse_args()
 
+#match called arguments and called the appropriate function
 match args.scope:
 	case "healthcheck":
 		healthcheck()
