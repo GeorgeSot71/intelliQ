@@ -92,8 +92,56 @@ app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 
 
 //get afterSubmit
-app.get('/intelliq/afterSubmit', (req, res) =>{
-	res.render('afterSubmit.pug', {status: req.query.status});
+app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>{
+	try{
+		//call axios to get session answers
+		const getsessionanswers = await axios.get('https://localhost:9103/intelliq_api/getsessionanswers/'+req.params.questionnaireID+'/'+req.params.sessionid+'', {
+			httpsAgent: httpsAgent,
+		});
+
+		//call axios to get questionnaireTitle
+		const questionnairetitle = await axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
+			httpsAgent: httpsAgent,
+		});
+		
+		//start building json as we want it to be in pug
+		var usefulldata={
+			questionnaireID: req.params.questionnaireID,
+			questionnaireTitle: questionnairetitle.data.questionnaireTitle,
+			sessionid: req.params.sessionid,
+			answers:[],
+		};
+
+		//for every question call axios to get qText and opttxt
+		for(i in getsessionanswers.data[0].answers){
+			const getquestionwithoptions = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+getsessionanswers.data[0].answers[i].qID+'', {
+				httpsAgent: httpsAgent,
+			});
+			//build json
+			for(j in getquestionwithoptions.data.options){
+				if(getsessionanswers.data[0].answers[i].optID==getquestionwithoptions.data.options[j].optID){
+
+					// call axios to get openstring answer
+					const getanswer_text = await axios.get('https://localhost:9103/intelliq_api/getanswertext/'+req.params.questionnaireID+'/'+req.params.sessionid+'/'+getquestionwithoptions.data.options[j].optID+'', {
+						httpsAgent: httpsAgent,
+					});
+
+					usefulldata.answers[i]={
+						qID: getquestionwithoptions.data.qID,
+						qtext: getquestionwithoptions.data.qText,
+						optID: getquestionwithoptions.data.options[j].optID,
+						opttxt: getquestionwithoptions.data.options[j].opttxt,
+						answertext: getanswer_text.data.answertext,
+					};
+				}
+			}
+		}
+
+		res.render('afterSubmit.pug', {status: req.query.status, data: usefulldata} );
+	}
+	catch(error){
+		console.log(error);
+	}
 });
 
 // vale tis apantiseis mesa kai redirect to submit page
@@ -116,7 +164,7 @@ app.post('/intelliq/addanswers/:questionnaireID', async(req, res) =>{
 					});
 				}
 			}
-			res.sendStatus(200);
+			res.status(200).json( {sessionid: session_id,} );
 		}
 		catch(error){
 			console.log(error.message);

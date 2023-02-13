@@ -22,11 +22,16 @@ head
     }
 
     h1 {
-        text-align: left;
-        margin: 30px 20px;
-        color: #ffffff;
+      text-align: left;
+      margin: 30px 20px;
+      color: #ffffff;
     }
 
+    h5 {
+      text-align: center;
+      margin: 10px 0;
+      color: #ffffff;
+    }
     h2 {
         text-align: center;
         margin: 30px 0;
@@ -46,7 +51,7 @@ head
     }
 
     form {
-        width: 30%;
+        width: 60%;
         margin: 0 auto;
         background-color: #fff;
         padding: 20px;
@@ -90,11 +95,29 @@ body
   else
     h2 Bad Request
   h3 SoftEng22-20
-  
   form 
     if(status=="success")
       h4 Thanks you for Submitting! Your help was important for us.
+      h4 The following is a review of your answers
+      h4 Questionnaire Title: #{data.questionnaireTitle}
+      each i, index in data.answers
+          ul
+            li Question: #{i.qtext}
+            ul
+              if(!(i.optID.endsWith("TXT")))
+                li Your Answer: #{i.opttxt}
+              else
+                li Your Answer: #{i.answertext}
     else if(status=="failed")
       h4 If you want, please try again.
     else
       h4 You try to do something illegal!
+  br
+  br
+  br
+  br
+  br
+  h5 Created By
+  h5 Panagiotis Stefanis - el19096
+  h5 Michalis Tsilimigkounakis - el19001
+  h5 George Sotiropoulos - el19848
