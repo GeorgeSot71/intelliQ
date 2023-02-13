@@ -42,32 +42,35 @@ function findSelectedAndGoto() {
           location.href = new_url;   
         }
 
-function post_to_server() {
-  //send post request to web endpoint
+async function post_to_server() {
+  try{
+    //send post request to web endpoint
+    const questionnaireID = document.URL.split('/').slice(-2,-1);
+    const response_from_addanswers = await fetch('https://localhost/intelliq/addanswers/'+questionnaireID, {
+      method: 'POST',
+      headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        "answers": window.sessionStorage,
+        "length": window.sessionStorage.length,
+      })
+    });
+    
+    const data = await response_from_addanswers.json(); // get the data from response_from_addanswers (to get sessionid)
 
-  fetch('https://localhost/intelliq/addanswers/'+document.URL.split('/').slice(-2,-1), {
-    method: 'POST',
-    headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      "answers": window.sessionStorage,
-      "length": window.sessionStorage.length,
-    })
-  })
-  .then(response => {
-    if(response.status==200) {
-      location.href = "https://localhost/intelliq/afterSubmit?status=success"
+    if(response_from_addanswers.status==200) {
+      location.href = "https://localhost/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=success"
     }
     else {
-      location.href = "https://localhost/intelliq/afterSubmit?status=failed"
+      location.href = "https://localhost/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=failed"
     }
-
-  })
-  .catch(error => {
+    
+  }
+  catch(error){
     console.log(error);
     //goto error submitting page
-    location.href = "https://localhost/intelliq/afterSubmit?status=failed"
-  });
+    location.href = "https://localhost/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=failed"
+  }
 }

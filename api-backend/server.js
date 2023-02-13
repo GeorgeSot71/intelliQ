@@ -14,6 +14,7 @@ const getquestionanswers = require("./routes/getquestionanswers");
 const doanswer = require("./routes/doanswer");
 const getsessionanswers = require("./routes/getsessionanswers");
 const admin = require("./routes/admin");
+const getanswertext = require("./routes/getanswertext");
 
 
 //this will re-set the database everytime you start the server
@@ -58,6 +59,7 @@ app.use('/intelliq_api/getquestionanswers', getquestionanswers);
 app.use('/intelliq_api/doanswer', doanswer);
 app.use('/intelliq_api/getsessionanswers', getsessionanswers);
 app.use('/intelliq_api/admin',admin);
+app.use('/intelliq_api/getanswertext',getanswertext);
 
 module.exports = app;
 

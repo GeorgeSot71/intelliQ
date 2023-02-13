@@ -85,8 +85,9 @@ body
   h2 Questionnaire Filling
   h3 SoftEng22-20
   form(id="form")
-    h4 #{qText}
-    each val, index in options
+    h4 #{questionnaireTitle}
+    h4 #{data.qText}
+    each val, index in data.options
       if ((val.optID).endsWith("TXT"))
         label Fill your answer
         input(type='text', name=val.optID, id=val.nextqID)
