@@ -163,9 +163,6 @@ exports.importquestionnaire = async (req, res) => {
 exports.statistics = async (req, res) => {
     
     try{
-
-        //kanw prwta ola ta queries kai meta xtizw to json opws to thelw...
-        //this is for taking the title of questionnaire
         const questionnaireTitle = await models.questionnaires.findOne({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -180,7 +177,6 @@ exports.statistics = async (req, res) => {
             attributes: ['qID', 'qtext'],
         });
         
-        //o paranomasths
         const TotalSessionCount = await models.chosens.count({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -189,18 +185,12 @@ exports.statistics = async (req, res) => {
             distinct: true,
         });
 
-    
-            
-        // =========================ARXIZW TO XTISIMO======================
-
-        // arxizw na xtizw to json
         var output = {
             questionnaireID: req.params.questionnaireID,
             questionnaireTitle: questionnaireTitle.questionnaireTitle,
             questions: [],
         };
 
-        //vale tou mesa ta questions
         for(i in questions){
             output.questions[i]={
                 qID: questions[i].qID,
@@ -208,8 +198,39 @@ exports.statistics = async (req, res) => {
                 options: [],
             };
         }
-        
-        //pare ta count
+
+        for(i in questions){
+            const OptionsInfo = await models.options.findAll({
+                attributes: [
+                    'optID',
+                    'opttxt',
+                ],
+                where: {
+                    qID: output.questions[i].qID,
+                },
+                order: Sequelize.literal('optID'),
+            });
+
+            for(j in OptionsInfo){
+                if(!OptionsInfo[j].optID.endsWith("TXT")){        
+                    output.questions[i].options[j]={
+                        optID: OptionsInfo[j].optID,
+                        Count: 0,
+                        Percentage: 0, 
+                        opttxt: OptionsInfo[j].opttxt,
+                    };
+                }
+                else{
+                    output.questions[i].options[j]={
+                        optID: OptionsInfo[j].optID,
+                        Count: -1,
+                        Percentage: -1, 
+                        opttxt: OptionsInfo[j].opttxt,
+                    };
+                }
+            }
+        }
+
         for(i in questions){
             const OptionCount = await models.chosens.findAll({
                 attributes: [
@@ -225,32 +246,13 @@ exports.statistics = async (req, res) => {
                 order: Sequelize.literal('optID'),
             });
 
-            for(j in OptionCount){                
-                output.questions[i].options[j]={
-                    optID: OptionCount[j].optID,
-                    Count: (OptionCount[j]).Count,
-                    Percentage: ((((OptionCount[j]).Count)/(TotalSessionCount))*100).toFixed(3), 
-                    opttxt: "",
-                };
+            for(j in OptionCount){
+                if(!OptionCount[j].optID.endsWith("TXT")){              
+                    output.questions[i].options[j].Count=(OptionCount[j]).Count;
+                    output.questions[i].options[j].Percentage=((((OptionCount[j]).Count)/(TotalSessionCount))*100).toFixed(3)
+                }
             }
         }
-
-        //pare tous titlous twn options
-        for(i in questions){
-            for(j in output.questions[i].options){
-
-                const OptionText = await models.options.findOne({
-                    attributes: ['opttxt'],
-                    where: {
-                        qID: output.questions[i].qID,
-                        optID: output.questions[i].options[j].optID,
-                    },
-                });
-
-                output.questions[i].options[j].opttxt=OptionText.opttxt;
-            }
-        }
-        
         res.status(200).json(output);
     }
     catch(err){

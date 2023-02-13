@@ -49,7 +49,7 @@ head
         color: #ffffff;
     }
     form {
-        width: 30%;
+        width: 60%;
         margin: 0 auto;
         background-color: #fff;
         padding: 20px;
@@ -95,7 +95,10 @@ body
         li #{i.qtext}
         each j, index in i.options
           ul
-            li Answer "#{j.opttxt}" has percentage of #{j.Percentage}%
+            if(j.Percentage==-1)
+              li This answer is open string type and it does not have statistics
+            else 
+              li Answer "#{j.opttxt}" has percentage of #{j.Percentage}%
   br
   br
   br
