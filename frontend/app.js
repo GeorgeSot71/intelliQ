@@ -144,6 +144,34 @@ app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>
 			const getquestionwithoptions = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+getsessionanswers.data.answers[i].qID+'', {
 				httpsAgent: httpsAgent,
 			});
+			//====================
+			if(getquestionwithoptions.data.qText.includes("[*")){
+				var start1 = getquestionwithoptions.data.qText.indexOf('*') + 1 //find the index of '*' character
+				var end1 = getquestionwithoptions.data.qText.indexOf(']') //find the index of ']' character
+				var result1 = getquestionwithoptions.data.qText.substring(start1,end1) //store the optID from qText
+				var start2 = getquestionwithoptions.data.qText.lastIndexOf('*') + 1 //find the laste occurence of index of '*' character
+				var end2 = getquestionwithoptions.data.qText.lastIndexOf(']') //find the last occurence of index of '*' character
+				var result2 = getquestionwithoptions.data.qText.substring(start2,end2) //store the qID from qText
+				// call axios in order to find the qText and opttxt of upper qID and optID
+				const response2 = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
+					httpsAgent: httpsAgent,
+				});
+	
+				const previous_question = response2.data.qText
+				var previous_answertext;
+				// iterate through options in order to find the option which has optID = result1
+				for(j in response2.data.options){
+					if(response2.data.options[j].optID==result1){
+						//if you find it strore the opttxt and break
+						previous_answertext= response2.data.options[j].opttxt
+						break;
+					}
+				}
+				//merge properly the qText with the previous question and previous answertext
+				getquestionwithoptions.data.qText = getquestionwithoptions.data.qText.substring(0,start1-2) +'"'+ previous_answertext+'"'+ getquestionwithoptions.data.qText.substring(end1+1,start2-2)+'"'+previous_question+'"'+ getquestionwithoptions.data.qText.substring(end2+1);
+				//console.log(previous_question);
+			}
+			//================
 			//build json
 			for(j in getquestionwithoptions.data.options){
 				if(getsessionanswers.data.answers[i].optID==getquestionwithoptions.data.options[j].optID){
