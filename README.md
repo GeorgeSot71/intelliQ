@@ -21,7 +21,7 @@ Insert gif or link to demo
 - Go to /api-backend/config.js to modify your MySQL password (default password is root)
 - Create database intelliQ with two alternate ways
 ```bash
-  1) Run MYSQL command -->CREATE DATABASE intelliQ;
+  1) Run MYSQL command --> CREATE DATABASE intelliQ;
   2) Go to /cli and run the reinit_db script (" ./reinit_db ")
 ```
 - Go to /api-backend
