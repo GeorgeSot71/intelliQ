@@ -3,6 +3,8 @@ from api_caller import *
 base_url = "https://localhost:9103/intelliq_api/"
 
 def questionnaire(quest_id, format="json"):
+	if(format==None):
+		format="json"
 	response = api_request('GET', base_url+"questionnaire/"+quest_id+"?format="+format)
 	
 	if(response.status_code == 200):
