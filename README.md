@@ -19,9 +19,10 @@ Insert gif or link to demo
 - NodeJS
 #### To deploy 
 - Go to /api-backend/config.js to modify your MySQL password (default password is root)
-- Run MySQL and run
+- Create database intelliQ with two alternate ways
 ```bash
-  CREATE DATABASE intelliQ;
+  1) Run MYSQL command --> CREATE DATABASE intelliQ;
+  2) Go to /cli and run the reinit_db script (" ./reinit_db ")
 ```
 - Go to /api-backend
 ```bash
