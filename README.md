@@ -79,10 +79,10 @@ Questionnaire_schema = {
                                     "type":"string"
                                 },
                                 "optttxt":{
-                                    "type": "integer"
+                                    "type": "string"
                                 },
                                 "nextqID":{
-                                    "type":"integer"
+                                    "type":"string"
                                 }
                             },
                             "required": [
