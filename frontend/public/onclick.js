@@ -2,10 +2,11 @@ function findSelectedAndGoto() {
           //Storing nextqID in id for open answer and value for selector IS a hack but i cant find another way
 
           var checkRadio = document.querySelector('input[name="selector"]:checked');
-          var open_string = document.querySelector('input[name="openanswer"]');
+          var open_string = document.querySelector('input[type="text"]');
 
           if(checkRadio!=null) {
               //addto sessionStorage
+
               window.sessionStorage.setItem(document.URL.split('/').slice(-1), checkRadio.id);
 
               if(checkRadio.value!="on") {
@@ -20,8 +21,7 @@ function findSelectedAndGoto() {
             
             if(open_string.value!="") {
               //addto sessionStorage
-              console.log("here");
-              window.sessionStorage.setItem(document.URL.split('/').slice(-1), open_string.value);
+              window.sessionStorage.setItem(document.URL.split('/').slice(-1), open_string.name+','+open_string.value);
 
               if(open_string.id!="on") {
                 new_url = document.URL.split('/').slice(0,-1).join('/')+'/'+open_string.id;

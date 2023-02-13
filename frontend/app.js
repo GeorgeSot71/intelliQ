@@ -35,18 +35,45 @@ app.get('/intelliq/statistics/:questionnaireID', (req, res) =>{
 });
 
 //get question data
-app.get('/intelliq/fill/:questionnaireID/:questionID', (req, res) =>{
-	axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
-		httpsAgent: httpsAgent,
-	})
-	.then(response => {
+app.get('/intelliq/fill/:questionnaireID/:questionID', async (req, res) =>{
+	try{
+		const response = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
+			httpsAgent: httpsAgent,
+		});
 		console.log("Fetched questions and options from questionnaire: "+req.params.questionnaireID+" and question: "+req.params.questionID+" ");
+		//check if a qText has [* character
+		if(response.data.qText.includes("[*")){
+			var start1 = response.data.qText.indexOf('*') + 1 //find the index of '*' character
+			var end1 = response.data.qText.indexOf(']') //find the index of ']' character
+			var result1 = response.data.qText.substring(start1,end1) //store the optID from qText
+			var start2 = response.data.qText.lastIndexOf('*') + 1 //find the laste occurence of index of '*' character
+			var end2 = response.data.qText.lastIndexOf(']') //find the last occurence of index of '*' character
+			var result2 = response.data.qText.substring(start2,end2) //store the qID from qText
+			// call axios in order to find the qText and opttxt of upper qID and optID
+			const response2 = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
+				httpsAgent: httpsAgent,
+			});
+
+			const previous_question = response2.data.qText
+			var previous_answertext;
+			// iterate through options in order to find the option which has optID = result1
+			for(i in response2.data.options){
+				if(response2.data.options[i].optID==result1){
+					//if you find it strore the opttxt and breakß
+					previous_answertext= response2.data.options[i].opttxt
+					break;
+				}
+			}
+			//merge properly the qText with the previous question and previous answertext
+			response.data.qText = response.data.qText.substring(0,start1-2) +'"'+ previous_answertext+'"'+ response.data.qText.substring(end1+1,start2-2)+'"'+previous_question+'"'+ response.data.qText.substring(end2+1);
+			//console.log(previous_question);
+		}
 		res.render('index.pug', response.data);
-	})
-	.catch(error => {
+	}
+	catch(error){ 
 		console.log(error.message);
 		res.render('404page.pug', {missing: "question"})
-	});
+	}
 });
 
 //get questionnaire landing page
@@ -63,17 +90,43 @@ app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 	});
 });
 
+
 //get afterSubmit
 app.get('/intelliq/afterSubmit', (req, res) =>{
 	res.render('afterSubmit.pug', {status: req.query.status});
 });
 
 // vale tis apantiseis mesa kai redirect to submit page
-app.post('/intelliq/addanswers/:questionnaireID', async (req, res) =>{
-	console.log(req.params.questionnaireID);
-	console.log((req.body));
-	res.sendStatus(200);
-});
+app.post('/intelliq/addanswers/:questionnaireID', async(req, res) =>{
+		try{
+			session_id = Math.random().toString(36).substring(2,6);
+			for (i in req.body.answers) {
+				const qID = i;
+				const option_ontextmerged = req.body.answers[i]; //eg. P00TXT,answersample if
+				if(option_ontextmerged.split(",")[0].endsWith("TXT")){
+					const answertext = option_ontextmerged.split(",")[1]; // eg. answersample
+					const option_id = option_ontextmerged.split(",")[0];
+					await axios.post('https://localhost:9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_id+'?answertext='+answertext+'',{}, {
+						httpsAgent: httpsAgent,
+					});
+				}
+				else{
+					await axios.post('https://localhost:9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_ontextmerged+'',{}, {
+						httpsAgent: httpsAgent,
+					});
+				}
+			}
+			res.sendStatus(200);
+		}
+		catch(error){
+			console.log(error.message);
+			res.status(500).json({
+				status: "Failed",
+				reason: error.message,  
+			});
+			return;
+		}
+	});
 
 const httpServer = http.createServer(app);
 httpsServer.listen(443, () => {

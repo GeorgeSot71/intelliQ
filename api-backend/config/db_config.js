@@ -1,3 +1,5 @@
+//This file includes the database configuration in order to 
+//connect succesfully to database
 module.exports = {
     HOST: "localhost",
     USER: "root",

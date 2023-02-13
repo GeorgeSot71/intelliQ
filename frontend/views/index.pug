@@ -87,9 +87,9 @@ body
   form(id="form")
     h4 #{qText}
     each val, index in options
-      if (val.opttxt=="<open string>")
+      if ((val.optID).endsWith("TXT"))
         label Fill your answer
-        input(type='text', name="openanswer", id=val.nextqID)
+        input(type='text', name=val.optID, id=val.nextqID)
         br
       else
         input(type="radio", name="selector", id=val.optID, value=val.nextqID) 

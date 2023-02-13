@@ -7,6 +7,8 @@ var models = initModels(sequelize);
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
+// healthcheck function through sequelize.authenticate checks 
+// if we have a succesful connection with database or something went wrong about this
 exports.healthcheck = (req, res) => {
 	let connectionString =
 		'dialect='+
@@ -37,6 +39,8 @@ exports.healthcheck = (req, res) => {
     });
 };
 
+// delete function deletes through destroy from sequelize all chosens answers 
+//from a specified ,by path parameters, questionnaire
 exports.delete = (req, res) => {
     const id = req.params.questionnaireID;
   
@@ -63,8 +67,9 @@ exports.delete = (req, res) => {
       });
 };
 
-//george
-//it works --> empties all tables questionnaires, questions (through CASCADE), options (through CASCADE), chosens (through CASCADE)
+
+//resetall function empties through destroy all tables :
+//questionnaires,questions (through CASCADE), options (through CASCADE), chosens (through CASCADE)
 exports.resetall = (req, res) => {
   
     models.questionnaires.destroy({
@@ -84,13 +89,15 @@ exports.resetall = (req, res) => {
 };
 
 
-//it works!!!
+// importquestionnaire function imports a questionnaire with all its questions and answers in database
+// we use the concept of transaction.
+// if something goes wrong during the importing, we use transaction to rollback
+// so that we don't have half-completed questionnaires in our database
 exports.importquestionnaire = async (req, res) => {
     const file = req.file
     const jsonData = JSON.parse(file.buffer.toString());
     const questionnaireID = jsonData.questionnaireID; // gia na thimate to questionnaireid sto questions table
 
-    console.log("this raaaaan!!!\n");
     try{
         const result = await sequelize.transaction(async (t) => {
             await models.questionnaires.create({
@@ -151,12 +158,12 @@ exports.importquestionnaire = async (req, res) => {
     }
 };
 
+// statistics function is used to extract statistics in each question for a particular questionnaire
+// we divide the number of times an answer has been chosen with the total number of users
+// (different sessionID) that have answered the questionnaire.
 exports.statistics = async (req, res) => {
     
     try{
-
-        //kanw prwta ola ta queries kai meta xtizw to json opws to thelw...
-        //gia na parw ton titlo
         const questionnaireTitle = await models.questionnaires.findOne({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -171,7 +178,6 @@ exports.statistics = async (req, res) => {
             attributes: ['qID', 'qtext'],
         });
         
-        //o paranomasths
         const TotalSessionCount = await models.chosens.count({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -180,18 +186,12 @@ exports.statistics = async (req, res) => {
             distinct: true,
         });
 
-    
-            
-        // =========================ARXIZW TO XTISIMO======================
-
-        // arxizw na xtizw to json
         var output = {
             questionnaireID: req.params.questionnaireID,
             questionnaireTitle: questionnaireTitle.questionnaireTitle,
             questions: [],
         };
 
-        //vale tou mesa ta questions
         for(i in questions){
             output.questions[i]={
                 qID: questions[i].qID,
@@ -199,8 +199,39 @@ exports.statistics = async (req, res) => {
                 options: [],
             };
         }
-        
-        //pare ta count
+
+        for(i in questions){
+            const OptionsInfo = await models.options.findAll({
+                attributes: [
+                    'optID',
+                    'opttxt',
+                ],
+                where: {
+                    qID: output.questions[i].qID,
+                },
+                order: Sequelize.literal('optID'),
+            });
+
+            for(j in OptionsInfo){
+                if(!OptionsInfo[j].optID.endsWith("TXT")){        
+                    output.questions[i].options[j]={
+                        optID: OptionsInfo[j].optID,
+                        Count: 0,
+                        Percentage: 0, 
+                        opttxt: OptionsInfo[j].opttxt,
+                    };
+                }
+                else{
+                    output.questions[i].options[j]={
+                        optID: OptionsInfo[j].optID,
+                        Count: -1,
+                        Percentage: -1, 
+                        opttxt: OptionsInfo[j].opttxt,
+                    };
+                }
+            }
+        }
+
         for(i in questions){
             const OptionCount = await models.chosens.findAll({
                 attributes: [
@@ -216,37 +247,18 @@ exports.statistics = async (req, res) => {
                 order: Sequelize.literal('optID'),
             });
 
-            for(j in OptionCount){                
-                output.questions[i].options[j]={
-                    optID: OptionCount[j].optID,
-                    Count: (OptionCount[j]).Count,
-                    Percentage: ((((OptionCount[j]).Count)/(TotalSessionCount))*100).toFixed(3), 
-                    opttxt: "",
-                };
+            for(j in OptionCount){
+                if(!OptionCount[j].optID.endsWith("TXT")){              
+                    output.questions[i].options[j].Count=(OptionCount[j]).Count;
+                    output.questions[i].options[j].Percentage=((((OptionCount[j]).Count)/(TotalSessionCount))*100).toFixed(3)
+                }
             }
         }
-
-        //pare tous titlous twn options
-        for(i in questions){
-            for(j in output.questions[i].options){
-
-                const OptionText = await models.options.findOne({
-                    attributes: ['opttxt'],
-                    where: {
-                        qID: output.questions[i].qID,
-                        optID: output.questions[i].options[j].optID,
-                    },
-                });
-
-                output.questions[i].options[j].opttxt=OptionText.opttxt;
-            }
-        }
-        
         res.status(200).json(output);
     }
     catch(err){
         res.status(500).json({
-            status: "Failed to retrive statistics",
+            status: "Failed to retrieve statistics",
             reason: err.message,  
         });
         return;
