@@ -67,7 +67,13 @@ app.get('/intelliq/fill/:questionnaireID/:questionID', async (req, res) =>{
 		const response = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
 			httpsAgent: httpsAgent,
 		});
+
+		const questionnairetitle = await axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
+			httpsAgent: httpsAgent,
+		});
+
 		console.log("Fetched questions and options from questionnaire: "+req.params.questionnaireID+" and question: "+req.params.questionID+" ");
+		
 		//check if a qText has [* character
 		if(response.data.qText.includes("[*")){
 			var start1 = response.data.qText.indexOf('*') + 1 //find the index of '*' character
@@ -95,7 +101,7 @@ app.get('/intelliq/fill/:questionnaireID/:questionID', async (req, res) =>{
 			response.data.qText = response.data.qText.substring(0,start1-2) +'"'+ previous_answertext+'"'+ response.data.qText.substring(end1+1,start2-2)+'"'+previous_question+'"'+ response.data.qText.substring(end2+1);
 			//console.log(previous_question);
 		}
-		res.render('index.pug', response.data);
+		res.render('index.pug', {data: response.data, questionnaireTitle: questionnairetitle.data.questionnaireTitle});
 	}
 	catch(error){ 
 		console.log(error.message);
