@@ -7,9 +7,10 @@ Members:
 - el19848 - [@GeorgeSotiropoulos](https://github.com/ntua-el19848)
 
 
-## Demo
+## Web Interface
 
-Insert gif or link to demo
+Insert![home](https://user-images.githubusercontent.com/76242811/218558771-d31e07ac-5eb2-44ba-9adc-e42ae9407549.png)
+
 
 
 ## Deployment
