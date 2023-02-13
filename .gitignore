@@ -2,3 +2,4 @@
 api-backend/node_modules/
 cli/__pycache__/
 frontend/node_modules/
+test/cli/__pychache_/

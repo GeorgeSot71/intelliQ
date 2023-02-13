@@ -1,5 +1,7 @@
 import requests
-certificate =  "../cert/Soft-Eng22-20.crt"
+from os import path
+
+certificate =  path.dirname(__file__)+"/../cert/Soft-Eng22-20.crt"
 
 def api_request(method, endpoint, to_send = None):
 	try:

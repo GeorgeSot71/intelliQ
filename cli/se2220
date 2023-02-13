@@ -3,12 +3,14 @@ import argparse
 from sys import argv, path
 from admin_calls import *
 from user_calls import *
+from os import path
 
 #if called without arguments
 if (len(argv) < 2):
     try:
-        with open("./.welcome.txt", "r") as fileOut:
+        with open(path.dirname(__file__)+"/.welcome.txt", "r") as fileOut: #only love for this line of code
             print(fileOut.read())
+            print(path.dirname(__file__)+"/.welcome.txt")
             quit()
     except IOError:
         print("Could not open help file!")

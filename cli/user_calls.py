@@ -21,8 +21,9 @@ def questionnaire(quest_id, format="json"):
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
-def question(questionnaire_id, question_id, format="json"):
-	
+def question(questionnaire_id, question_id, format):
+	if(format==None):
+		format="json"
 	response = api_request('GET',base_url+"question/"+questionnaire_id+"/"+question_id+"?format="+format)
 
 	if(response.status_code == 200):
@@ -53,8 +54,9 @@ def doanswer(questionnaire_id, question_id, session_id, option_id):
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
-def getsessionanswers(questionnaire_id, session_id, format="json"):
-	
+def getsessionanswers(questionnaire_id, session_id, format):
+	if(format==None):
+		format="json"
 	response = api_request('GET',base_url+"getsessionanswers/"+questionnaire_id+"/"+session_id+"?format="+format)
 	
 	if(response.status_code == 200):
@@ -71,8 +73,9 @@ def getsessionanswers(questionnaire_id, session_id, format="json"):
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
-def getquestionanswers(questionnaire_id, question_id, format="json"):
-
+def getquestionanswers(questionnaire_id, question_id, format):
+	if(format==None):
+		format="json"
 	response = api_request('GET',base_url+"getquestionanswers/"+questionnaire_id+"/"+question_id+"?format="+format)
 	
 	if(response.status_code == 200):
