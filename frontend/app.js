@@ -9,6 +9,7 @@ const http = require('http');
 const fs = require('fs');
 const app = express();
 const axios = require('axios');
+const api_domain = "localhost"; // change this to your domain for real deployment
 
 // we initialize the https server with the ssl certificate
 // we locate the certificate, the key and the CA crt
@@ -41,7 +42,7 @@ app.use(express.static('public'));
 app.get('/intelliq/statistics/:questionnaireID', async (req, res) =>{
 	try{
 		// call api to getstatistics endpoint 
-		const response = await axios.get('https://localhost:9103/intelliq_api/admin/getstatistics/'+req.params.questionnaireID+'', {
+		const response = await axios.get('https://'+api_domain+':9103/intelliq_api/admin/getstatistics/'+req.params.questionnaireID+'', {
 			httpsAgent: httpsAgent,
 		});
 
@@ -59,7 +60,7 @@ app.get('/intelliq/statistics/:questionnaireID', async (req, res) =>{
 				var result2 = response.data.questions[j].qtext.substring(start2,end2) //store the qID from qText
 
 				// call axios in order to find the qText and opttxt of upper qID and optID
-				const response2 = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
+				const response2 = await axios.get('https://'+api_domain+':9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
 					httpsAgent: httpsAgent,
 				});
 
@@ -98,12 +99,12 @@ app.get('/intelliq/fill/:questionnaireID/:questionID', async (req, res) =>{
 	try{
 
 		// get request to api to get the necessery information from db
-		const response = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
+		const response = await axios.get('https://'+api_domain+':9103/intelliq_api/question/'+req.params.questionnaireID+'/'+req.params.questionID+'', {
 			httpsAgent: httpsAgent,
 		});
 
 		// get request to api to get the questionnaireTitle from db (because the above call does not provide it)
-		const questionnairetitle = await axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
+		const questionnairetitle = await axios.get('https://'+api_domain+':9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
 			httpsAgent: httpsAgent,
 		});
 
@@ -124,7 +125,7 @@ app.get('/intelliq/fill/:questionnaireID/:questionID', async (req, res) =>{
 			var result2 = response.data.qText.substring(start2,end2) //store the qID from qText
 
 			// call axios in order to find the qText and opttxt of upper qID and optID
-			const response2 = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
+			const response2 = await axios.get('https://'+api_domain+':9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
 				httpsAgent: httpsAgent,
 			});
 
@@ -159,7 +160,7 @@ app.get('/intelliq/fill/:questionnaireID/:questionID', async (req, res) =>{
 // is often used to load the landing page of the questionnaire
 app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 	// call axios to retrieve questionnaireTitle
-	axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
+	axios.get('https://'+api_domain+':9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
 		httpsAgent: httpsAgent,
 	})
 	.then(response => {
@@ -179,12 +180,12 @@ app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>{
 	try{
 		// call axios to get session answers
-		const getsessionanswers = await axios.get('https://localhost:9103/intelliq_api/getsessionanswers/'+req.params.questionnaireID+'/'+req.params.sessionid+'', {
+		const getsessionanswers = await axios.get('https://'+api_domain+':9103/intelliq_api/getsessionanswers/'+req.params.questionnaireID+'/'+req.params.sessionid+'', {
 			httpsAgent: httpsAgent,
 		});
 
 		//call axios to get questionnaireTitle
-		const questionnairetitle = await axios.get('https://localhost:9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
+		const questionnairetitle = await axios.get('https://'+api_domain+':9103/intelliq_api/questionnaire/'+req.params.questionnaireID+'', {
 			httpsAgent: httpsAgent,
 		});
 		
@@ -198,7 +199,7 @@ app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>
 
 		//for every question call axios to get qText and opttxt
 		for(i in getsessionanswers.data.answers){
-			const getquestionwithoptions = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+getsessionanswers.data.answers[i].qID+'', {
+			const getquestionwithoptions = await axios.get('https://'+api_domain+':9103/intelliq_api/question/'+req.params.questionnaireID+'/'+getsessionanswers.data.answers[i].qID+'', {
 				httpsAgent: httpsAgent,
 			});
 
@@ -215,7 +216,7 @@ app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>
 				var result2 = getquestionwithoptions.data.qText.substring(start2,end2) //store the qID from qText
 
 				// call axios in order to find the qText and opttxt of upper qID and optID
-				const response2 = await axios.get('https://localhost:9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
+				const response2 = await axios.get('https://'+api_domain+':9103/intelliq_api/question/'+req.params.questionnaireID+'/'+result2+'', {
 					httpsAgent: httpsAgent,
 				});
 	
@@ -240,7 +241,7 @@ app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>
 				if(getsessionanswers.data.answers[i].optID==getquestionwithoptions.data.options[j].optID){
 
 					// call axios to get openstring answer
-					const getanswer_text = await axios.get('https://localhost:9103/intelliq_api/getanswertext/'+req.params.questionnaireID+'/'+req.params.sessionid+'/'+getquestionwithoptions.data.options[j].optID+'', {
+					const getanswer_text = await axios.get('https://'+api_domain+':9103/intelliq_api/getanswertext/'+req.params.questionnaireID+'/'+req.params.sessionid+'/'+getquestionwithoptions.data.options[j].optID+'', {
 						httpsAgent: httpsAgent,
 					});
 
@@ -284,14 +285,14 @@ app.post('/intelliq/addanswers/:questionnaireID', async(req, res) =>{
 					const answertext = option_ontextmerged.split(",")[1]; // eg. answersample
 					const option_id = option_ontextmerged.split(",")[0];
 					// call api to post answer to db
-					await axios.post('https://localhost:9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_id+'?answertext='+answertext+'',{}, {
+					await axios.post('https://'+api_domain+':9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_id+'?answertext='+answertext+'',{}, {
 						httpsAgent: httpsAgent,
 					});
 				}
 				// if radio button question
 				else{
 					// call api to post answer to db
-					await axios.post('https://localhost:9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_ontextmerged+'',{}, {
+					await axios.post('https://'+api_domain+':9103/intelliq_api/doanswer/'+req.params.questionnaireID+'/'+qID+'/'+session_id+'/'+option_ontextmerged+'',{}, {
 						httpsAgent: httpsAgent,
 					});
 				}

@@ -58,13 +58,14 @@ function findSelectedAndGoto() {
 // and calls webserver - to call api - to insert the answers to the database.
 async function post_to_server() {
   try{
+    const webserver_domain = "localhost"; // change this to your webserver domain name in case of real deployment
     //send post request to web server endpoint
 
     // get questionnaireID from URL you are in
     const questionnaireID = document.URL.split('/').slice(-2,-1);
 
     // send post request addanswers to webserver (that will call many times api call do answer)
-    const response_from_addanswers = await fetch('https://localhost/intelliq/addanswers/'+questionnaireID, {
+    const response_from_addanswers = await fetch('https://'+webserver_domain+'/intelliq/addanswers/'+questionnaireID, {
       method: 'POST',
       headers: {
           'Accept': 'application/json',
@@ -89,11 +90,11 @@ async function post_to_server() {
     // if submiting the answers to db was successful load pug with success message and an
     // overview of the answers you submited :)
     if(response_from_addanswers.status==200) {
-      location.href = "https://localhost/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=success"
+      location.href = "https://"+webserver_domain+"/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=success"
     }
     // if submiting the answers to db was unsuccessful load pug with failed message :(
     else {
-      location.href = "https://localhost/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=failed"
+      location.href = "https://"+webserver_domain+"/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=failed"
     }
     
   }
@@ -101,6 +102,6 @@ async function post_to_server() {
   catch(error){
     console.log(error);
     //goto error submitting page
-    location.href = "https://localhost/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=failed"
+    location.href = "https://"+webserver_domain+"/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=failed"
   }
 }
