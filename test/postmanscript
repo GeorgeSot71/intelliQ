@@ -1,0 +1,362 @@
+//endpoint : https://localhost:9103/intelliq_api/admin/healthcheck 
+pm.test("HealthCheck", function () {
+    pm.response.to.have.status(200);
+});
+
+//endpoint : https://localhost:9103/intelliq_api/admin/questionnaire_upd
+pm.test("Import Questionnaire", function () {
+    pm.test("checkTheStatusString", function () {
+        var jsonData = pm.response.json();
+        pm.expect(jsonData.status).to.eql("The questionnaire has been imported successfully");
+    });
+
+    pm.response.to.have.status(200);
+});
+
+//endpoint : https://localhost:9103/intelliq_api/admin/resetall
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+//endpoint : https://localhost:9103/intelliq_api/admin/resetq/:questionnaireID
+pm.test("Resetq", function () {
+    pm.response.to.have.status(200);
+});
+
+//endpoint : https://localhost:9103/intelliq_api/questionnaire/:questionnaireID
+const schema = {
+    "type": "object",
+    "properties": {
+        "questionnaireID":{
+            "type": "string"
+        },
+        "questionnaireTitle":{
+            "type": "string"
+        },
+        "questions":{
+            "type": "array",
+            "minItems": 1,
+            "items": [{
+                type: "object",
+                "properties":{
+                    "qID":{
+                        "type":"string"
+                    },
+                    "qText":{
+                        "type":"string"
+                    }
+                },
+                "required": [
+                    "qID",
+                     "qText"
+                ]
+            }]
+        },
+    },
+    "required": [
+        "questionnaireID",
+        "questionnaireTitle",
+        "questions"
+        ]
+};
+ 
+pm.test("Validate schema", () => {
+pm.response.to.have.jsonSchema(schema);
+});
+
+
+//endpoint: https://localhost:9103/intelliq_api/question/:questionnaireID/:questionID
+const schema2 = {
+    "type": "object",
+    "properties": {
+        "questionnaireID":{
+            "type": "string"
+        },
+        "qID":{
+            "type": "string"
+        },
+        "qText":{
+            "type": "string"
+        },
+        "options":{
+            "type": "array",
+            "minItems": 1,
+            "items": [{
+                type: "object",
+                "properties":{
+                    "optID":{
+                        "type":"string"
+                    },
+                    "opttxt":{
+                        "type":"string"
+                    },
+                    "nextqID":{
+                        "type":"string"
+                    }
+                },
+                "required": [
+                    "optID",
+                    "opttxt",
+                    "nextqID"
+                ]
+            }]
+        },
+    },
+    "required": [
+        "questionnaireID",
+        "qID",
+        "qText",
+        "options"
+        ]
+};
+ 
+pm.test("Validate schema", () => {
+pm.response.to.have.jsonSchema(schema2);
+});
+
+//endpoint : https://localhost:9103/intelliq_api/doanswer/:questionnaireID/:questionID/:sessionID/:optionID
+const schema3 = {
+    "type": "object",
+    "properties": {
+        "sessionID":{
+            "type": "string"
+        },
+        "optID":{
+            "type": "string"
+        },
+        "qID":{
+            "type": "string"
+        },
+        "questionnaireID":{
+            "type": "string"
+        },
+        "answertext":{
+            "type": ["string","null"]
+        }
+    },
+    "required": [
+        "sessionID",
+        "optID",
+        "qID",
+        "questionnaireID",
+        "answertext"
+        ]
+};
+ 
+pm.test("Validate schema for ChosenAnswer", () => {
+pm.response.to.have.jsonSchema(schema3);
+});
+
+//endpoint: https://localhost:9103/intelliq_api/getsessionanswers/:questionnaireID/:sessionID
+const schema4 = {
+    "type": "object",
+    "properties": {
+        "questionnaireID":{
+            "type": "string"
+        },
+        "sessionID":{
+            "type": "string"
+        },
+        "answers":{
+            "type": "array",
+            "minItems": 1,
+            "items": [{
+                type: "object",
+                "properties":{
+                    "qID":{
+                        "type":"string"
+                    },
+                    "optID":{
+                        "type":"string"
+                    }
+                },
+                "required":[
+                    "qID",
+                    "optID"
+                ]
+            }]
+        },
+    },
+    "required": [
+        "questionnaireID",
+        "sessionID",
+        "answers",
+        ]
+};
+ 
+pm.test("Validate schema for QuestionAnswers ", () => {
+pm.response.to.have.jsonSchema(schema4);
+});
+
+
+//endpoint: https://localhost:9103/intelliq_api/getquestionanswers/:questionnaireID/:questionID
+const schema5 = {
+    "type": "object",
+    "properties": {
+        "questionnaireID":{
+            "type": "string"
+        },
+        "qID":{
+            "type": "string"
+        },
+        "chosens":{
+            "type": "array",
+            "minItems": 1,
+            "items": [{
+                type: "object",
+                "properties":{
+                    "sessionID":{
+                        "type":"string"
+                    },
+                    "optID":{
+                        "type":"string"
+                    }
+                },
+                "required":[
+                    "sessionID",
+                    "optID"
+                ]
+            }]
+        },
+    },
+    "required": [
+        "questionnaireID",
+        "qID",
+        "chosens",
+        ]
+};
+ 
+pm.test("Validate schema for QuestionAnswers ", () => {
+pm.response.to.have.jsonSchema(schema5);
+});
+
+//endpoint : https://localhost:9103/intelliq_api/admin/getstatistics/:questionnaireID
+const schema6 = {
+    "type": "object",
+    "properties": {
+        "questionnaireID":{
+            "type": "string"
+        },
+        "questionnaireTitle":{
+            "type": "string"
+        },
+        "questions":{
+            "type": "array",
+            "minItems": 1,
+            "items": [{
+                type: "object",
+                "properties":{
+                    "qID":{
+                        "type":"string"
+                    },
+                    "qText":{
+                        "type":"string"
+                    },
+                    "options":{
+                        "type": "array",
+                        "minItems": 1,
+                        "items": [{
+                            type: "object",
+                            "properties":{
+                                "optID":{
+                                    "type":"string"
+                                },
+                                "Count":{
+                                    "type": "integer"
+                                },
+                                "Percentage":{
+                                    "type":"integer"
+                                },
+                                "opttxt":{
+                                    "type":"string"
+                                }
+                            },
+                            "required": [
+                                "optID",
+                                "Count",
+                                "Percentage",
+                                "opttxt"
+                            ]
+                        }]
+                    }
+                },
+                "required": [
+                    "qID",
+                     "qtext",
+                     "options"
+                ]
+            }]
+        },
+    },
+    "required": [
+        "questionnaireID",
+        "questionnaireTitle",
+        "questions"
+    ]
+};
+ 
+pm.test("Validate schema", () => {
+pm.response.to.have.jsonSchema(schema6);
+});
+
+//acceptable schema for Questionnaire
+const Questionnaire_schema = {
+    "type": "object",
+    "properties": {
+        "questionnaireID":{
+            "type": "string"
+        },
+        "questionnaireTitle":{
+            "type": "string"
+        },
+        "questions":{
+            "type": "array",
+            "minItems": 1,
+            "items": [{
+                type: "object",
+                "properties":{
+                    "qID":{
+                        "type":"string"
+                    },
+                    "qText":{
+                        "type":"string"
+                    },
+                    "options":{
+                        "type": "array",
+                        "minItems": 1,
+                        "items": [{
+                            type: "object",
+                            "properties":{
+                                "optID":{
+                                    "type":"string"
+                                },
+                                "optttxt":{
+                                    "type": "integer"
+                                },
+                                "nextqID":{
+                                    "type":"integer"
+                                }
+                            },
+                            "required": [
+                                "optID",
+                                "opttxt",
+                                "nextqID",
+                            ]
+                        }]
+                    }
+                },
+                "required": [
+                    "qID",
+                     "qtext",
+                     "options"
+                ]
+            }]
+        },
+    },
+    "required": [
+        "questionnaireID",
+        "questionnaireTitle",
+        "questions"
+    ]
+};
+ 
