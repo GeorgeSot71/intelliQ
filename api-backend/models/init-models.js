@@ -1,3 +1,7 @@
+// This file describes the relations between the MySQL tables
+// It sets all the foreign key constraints.
+// It also provides info like "ON DELETE CASCADE" and etc.
+
 var DataTypes = require("sequelize").DataTypes;
 var _questionnaires = require("./questionnaire");
 var _questions = require("./questions");
@@ -12,32 +16,25 @@ function initModels(sequelize) {
   var options = _options(sequelize, DataTypes);
   var chosens = _chosens(sequelize, DataTypes);
 
-
+  //the relation between tables: questions, questionnaires
   questions.belongsTo(questionnaires, { foreignKey: "questionnaireID", onUpdate: 'cascade',onDelete: 'cascade'});
   questionnaires.hasMany(questions, { foreignKey: "questionnaireID"});
   
+  //the relation between tables: questions, options
   options.belongsTo(questions, { foreignKey: "qID", onDelete: 'cascade', onUpdate: 'cascade'});
   questions.hasMany(options, { foreignKey: "qID"});
   
+  //the relation between tables: questions, chosens
   chosens.belongsTo(questions, { foreignKey: "qID", onDelete: 'cascade', onUpdate: 'cascade'});
   questions.hasMany(chosens, { foreignKey: "qID"});
 
+  //the relation between tables: chosens, questionnaires
   chosens.belongsTo(questionnaires, { foreignKey: "questionnaireID", onDelete: 'cascade', onUpdate: 'cascade'});
   questionnaires.hasMany(chosens, { foreignKey: "questionnaireID"});
 
+  //the relation between tables: chosens, options
   chosens.belongsTo(options, { foreignKey: "optID", onDelete: 'cascade', onUpdate: 'cascade'});
   options.hasMany(chosens, { foreignKey: "optID"});
-
-  // sequelize.query(
-  // `DELIMITER $$ 
-  // CREATE TRIGGER options_among_possible BEFORE INSERT ON chosens 
-  // FOR EACH ROW BEGIN IF NEW.optID NOT IN 
-  // (SELECT options.optID FROM options 
-  // INNER JOIN questions ON options.optID=questions.qID) 
-  // THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'You cannot add a chosen in an option ,that does not exist among possibles answers'; 
-  // END IF; 
-  // END;$$ 
-  // DELIMITER;`);
 
   return {
     questionnaires,

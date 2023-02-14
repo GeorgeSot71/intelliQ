@@ -1,3 +1,7 @@
+// This is the main javascript file that has to be running in order for the api to be running
+// NodeJS Express
+
+// Requiring the necessery middleware
 const cors = require("cors");
 const express = require("express");
 const app = express();
@@ -28,19 +32,16 @@ db.sequelize.sync({ force: false }).then(
   }
 );
 
-
-var corsOptions = {
-  origin: "http://localhost:9103"
-};
-
-app.use(cors(corsOptions));
-app.use(bodyParser.json());
 // parse requests of content-type - application/json
+app.use(bodyParser.json());
+
+// use express
 app.use(express.json());
 
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
+// locate key file, certificate file and CA crt file to initialize the https ssl server
 const sslServer = https.createServer(
     {
         key: fs.readFileSync(path.join(__dirname, '../cert', 'key.pem')),
@@ -48,11 +49,13 @@ const sslServer = https.createServer(
         ca: fs.readFileSync(path.join(__dirname, '../cert', 'Soft-Eng22-20.crt')),
     }, app)
 
-// simple route
+
+// simple route as base
 app.get("/intelliq_api", (req, res) => {
   res.json({ message: "Welcome to Student App - Backend!!!" });
 });
 
+// locate all the routes initialized in routes folder
 app.use('/intelliq_api/questionnaire', questionnaire);
 app.use('/intelliq_api/question', questions);
 app.use('/intelliq_api/getquestionanswers', getquestionanswers);
@@ -63,7 +66,8 @@ app.use('/intelliq_api/getanswertext',getanswertext);
 
 module.exports = app;
 
-// set port, listen for requests
+// start api and define port for the api to run on
+// including ssl
 const PORT = process.env.PORT || 9103;
 sslServer.listen(PORT, () => {
   console.log(`Server is up and running on port ${PORT}.`);

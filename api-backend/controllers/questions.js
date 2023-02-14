@@ -6,12 +6,12 @@ const sendResponse = require('../auxilary/checkSendFormat');
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
-
-//search a single question with an qID and a questionnaireID (this function is for endpoint 'a')
+// function that returns for a given questionID its text and its options
 exports.findAllforQuestion = (req, res) => {
   const questionnaireID_param = req.params.questionnaireID;
   const qID_param = req.params.questionID;
 
+  // sequelize join in tables options and questions to get qText and optID, opttxt, nextqID
   models.questions.findOne({
     include: { model: models.options, required: true, attributes: ['optID', 'opttxt', 'nextqID']},
     where: {

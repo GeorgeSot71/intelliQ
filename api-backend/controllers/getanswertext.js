@@ -6,8 +6,10 @@ const sendResponse = require('../auxilary/checkSendFormat');
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
+// getanswertext function is used to retrieve answertext from chosens table
+// to review the answers given by the user in WebInterface after submitting
 exports.getanswertext = (req, res) => {
-
+  //sequelize call to find answertext
   models.chosens.findOne({
     where: {
       optID: req.params.optID,

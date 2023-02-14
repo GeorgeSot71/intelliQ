@@ -6,9 +6,10 @@ const sendResponse = require('../auxilary/checkSendFormat');
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
-//Retrieve Questionnaire info
+// function that retrieves alla questionnaire information such us questionnaireID, questionnaireTitle and for every question
+// its questionID and questionText
 exports.showQuestionnaire = (req, res) => {
-
+  //if questionnaireID is not given
   if (!req.params.questionnaireID) {
       res.status(400).json({
       message: "Please enter questionnaireID "
@@ -16,6 +17,7 @@ exports.showQuestionnaire = (req, res) => {
   return;
   }
 
+  // sequelize query (joins questionnaires with questions tables) to retrieve the data we described above
   const id = req.params.questionnaireID;
 
   models.questionnaires.findAll({
@@ -25,6 +27,7 @@ exports.showQuestionnaire = (req, res) => {
   })
   .then(data => {
     if (data.length!=0) {
+      //send response to check if we want csv format
       return sendResponse(req,res,200,data[0]);
     } else {
       res.status(404).send({

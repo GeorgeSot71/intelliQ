@@ -1,3 +1,6 @@
+// This model describes the options table in MySQL.
+// It is initialized here and for every attribute it describes the type, primarykey or not
+// foreign key or not and other constraints
 module.exports = (sequelize, Sequelize) => { 
 
     const Options = sequelize.define("options", {

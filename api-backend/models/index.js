@@ -1,5 +1,8 @@
+// Initializes all tables instances and makes the accessible from other files
+// via db
 const databaseConfig = require("../config/db_config.js");
 
+//provide info that it retrieves from /config/db_config
 const Sequelize = require("sequelize");
 const sequelizeInstance = new Sequelize(databaseConfig.DB, databaseConfig.USER, databaseConfig.PASSWORD, {
   host: databaseConfig.HOST,

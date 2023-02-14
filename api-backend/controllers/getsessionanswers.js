@@ -6,11 +6,14 @@ const sendResponse = require('../auxilary/checkSendFormat');
 const Sequelize = require('sequelize');
 const op = Sequelize.Op;
 
+// getsessionanswers function returns all the answers for every question 
+// for a given sessionID and a given questionnaireID
 exports.getsessionanswers = async (req, res) => {
   const questionnaireID_param = req.params.questionnaireID;
   const sessionID_param = req.params.sessionID;
 
   try{
+    // some checks to see if questionnaireID has been answered by user with sessionID
     const check = await models.chosens.findOne({
           where: {
             sessionID: sessionID_param,
@@ -33,7 +36,7 @@ exports.getsessionanswers = async (req, res) => {
   }
 
 
-  //after checks
+  //we have to build our json step by step because sequelize does not provide us the format we want
   var output = {
     questionnaireID: questionnaireID_param,
     sessionID: sessionID_param,
@@ -43,6 +46,7 @@ exports.getsessionanswers = async (req, res) => {
   output[key] = [];
 
   try{
+      //we get all the info we want from chosens table
       const specified = await models.chosens.findAll({
           where: {
             sessionID: sessionID_param,
@@ -60,6 +64,7 @@ exports.getsessionanswers = async (req, res) => {
       return;
   }
   if(req.query.format=='csv'){
+    // check if we want csv format
     return sendResponse(req,res,200,[output]);
   }
   else{
