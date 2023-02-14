@@ -170,7 +170,7 @@
 				{
 					"optID": "Q07A1_3",
 					"opttxt": "Είναι αυστηροί",
-					"nextqID": "P08_3"
+					"nextqID": "Q08_3"
 				},
 				{
 					"optID": "Q07A2_3",
@@ -180,18 +180,18 @@
 				{
 					"optID": "Q07A3_3",
 					"opttxt": "Χρειάζονται βελτίωση",
-					"nextqID": "P08_3"
+					"nextqID": "Q08_3"
 				}
 			]
 		},
 		{
-			"qID": "P08_3",
+			"qID": "Q08_3",
 			"qtext": "Τι θα αλλάζεται στους οδικούς νόμους της χώρας;",
 			"required": "TRUE",
 			"type": "question",
 			"options": [
 				{
-					"optID": "P08_3TXT",
+					"optID": "Q08_3TXT",
 					"opttxt": "<open string>",
 					"nextqID": "Q09_3"
 				}
