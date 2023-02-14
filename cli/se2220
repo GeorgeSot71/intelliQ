@@ -16,7 +16,8 @@ if (len(argv) < 2):
         print("Could not open help file!")
 
 #define command line arguments
-parser = argparse.ArgumentParser()
+parser = argparse.ArgumentParser(allow_abbrev = False)
+
 available_scopes = ['healthcheck', 'resetall', 'questionnaire_upd', 'resetq',
                     'questionnaire', 'question', 'doanswer', 'getsessionanswers', 'getquestionanswers']
 parser.add_argument('scope', metavar='scope',

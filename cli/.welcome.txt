@@ -31,7 +31,7 @@ question						: Get information on a specific question of a questionnaire
 
 doanswer						: Answer a questionnaire
 	Parameter:
-		--questionnaire				: The questionnaire's ID to answer
+		--questionnaire_id			: The questionnaire's ID to answer
 		--question_id				: The question's ID of that questionnaire
 		--session_id				: The ID of the session (used to keep track of complete questionnaire answer submissions)
 		--option_id					: The ID of the chosen option of this question
