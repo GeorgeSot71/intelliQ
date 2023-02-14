@@ -96,7 +96,7 @@ exports.resetall = (req, res) => {
 exports.importquestionnaire = async (req, res) => {
     const file = req.file
     const jsonData = JSON.parse(file.buffer.toString());
-    const questionnaireID = jsonData.questionnaireID; // gia na thimate to questionnaireid sto questions table
+    const questionnaireID = jsonData.questionnaireID; // to remember questionnaireid in questions table
 
     try{
         const result = await sequelize.transaction(async (t) => {
@@ -123,7 +123,7 @@ exports.importquestionnaire = async (req, res) => {
 
             // for every question
             for (var question_iterator in jsonData.questions){
-                const qID = jsonData.questions[question_iterator].qID; // gia na thimate to qid sto options table
+                const qID = jsonData.questions[question_iterator].qID; // to remember qid in options table
                 for (var option_iterator in jsonData.questions[question_iterator].options){
                     let dash = "-";
                     let nextqID = jsonData.questions[question_iterator].options[option_iterator].nextqID;
@@ -162,8 +162,13 @@ exports.importquestionnaire = async (req, res) => {
 // we divide the number of times an answer has been chosen with the total number of users
 // (different sessionID) that have answered the questionnaire.
 exports.statistics = async (req, res) => {
-    
+
+    // We extreact statistics for every answer by finding the count of each optID that was selected (in chosens table) and
+    // dividing that with the total number of distinct sessionID's.
+    // We DO NOT support statistics for openstring questions
+
     try{
+        // query questionnaireTitle
         const questionnaireTitle = await models.questionnaires.findOne({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -171,6 +176,7 @@ exports.statistics = async (req, res) => {
             attributes: ['questionnaireTitle'],
         });
 
+        // query questions
         const questions = await models.questions.findAll({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -178,6 +184,7 @@ exports.statistics = async (req, res) => {
             attributes: ['qID', 'qtext'],
         });
         
+        // query total number of distinct sessionID's
         const TotalSessionCount = await models.chosens.count({
             where: {
                 questionnaireID: req.params.questionnaireID,
@@ -186,12 +193,16 @@ exports.statistics = async (req, res) => {
             distinct: true,
         });
 
+
+        // Because the data we need is not provided by a single query we need to build the json from scratch
+        // with the data we have collected
         var output = {
             questionnaireID: req.params.questionnaireID,
             questionnaireTitle: questionnaireTitle.questionnaireTitle,
             questions: [],
         };
 
+        // fill the questions list
         for(i in questions){
             output.questions[i]={
                 qID: questions[i].qID,
@@ -200,7 +211,9 @@ exports.statistics = async (req, res) => {
             };
         }
 
+        // fill the options list
         for(i in questions){
+            // query option id and text
             const OptionsInfo = await models.options.findAll({
                 attributes: [
                     'optID',
@@ -212,8 +225,12 @@ exports.statistics = async (req, res) => {
                 order: Sequelize.literal('optID'),
             });
 
+            // for every option
             for(j in OptionsInfo){
-                if(!OptionsInfo[j].optID.endsWith("TXT")){        
+                // if not openstring type answer
+                if(!OptionsInfo[j].optID.endsWith("TXT")){      
+                    // fill option table with id and text only yet.... the statistics will be added later  
+                    // this comes handy as it will include even the answers that were answered by nobody with percentage=0
                     output.questions[i].options[j]={
                         optID: OptionsInfo[j].optID,
                         Count: 0,
@@ -221,7 +238,10 @@ exports.statistics = async (req, res) => {
                         opttxt: OptionsInfo[j].opttxt,
                     };
                 }
+                // if openstring type answer
                 else{
+                    // fill option table with id and text only and percentage=-1 so that the pug will deduce that
+                    // it is openstring type and it will display message accordingly (WE DO NOT SUPPORT STATISTICS FOR openstring )
                     output.questions[i].options[j]={
                         optID: OptionsInfo[j].optID,
                         Count: -1,
@@ -232,7 +252,10 @@ exports.statistics = async (req, res) => {
             }
         }
 
+        // iterate through questions
         for(i in questions){
+
+            // query chosens table to see what was selected for a given question and questionnaire each time
             const OptionCount = await models.chosens.findAll({
                 attributes: [
                     'optID',
@@ -247,13 +270,16 @@ exports.statistics = async (req, res) => {
                 order: Sequelize.literal('optID'),
             });
 
+            // for every option that was selected
             for(j in OptionCount){
+                // if not openstring type
                 if(!OptionCount[j].optID.endsWith("TXT")){              
-                    output.questions[i].options[j].Count=(OptionCount[j]).Count;
-                    output.questions[i].options[j].Percentage=((((OptionCount[j]).Count)/(TotalSessionCount))*100).toFixed(3)
+                    output.questions[i].options[j].Count=(OptionCount[j]).Count; // fill count with count of how many times an answer was selected
+                    output.questions[i].options[j].Percentage=((((OptionCount[j]).Count)/(TotalSessionCount))*100).toFixed(3) // calculate the percentage from count/(total distinct sessionID's)
                 }
             }
         }
+        // send back the json we built
         res.status(200).json(output);
     }
     catch(err){
