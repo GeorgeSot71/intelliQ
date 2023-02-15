@@ -35,7 +35,7 @@ Statistics![statistics](https://user-images.githubusercontent.com/76242811/21856
   - Python
   - Argparse
   - Requests
-  - 
+
 ## Deployment
 #### To install
 - MySQL
