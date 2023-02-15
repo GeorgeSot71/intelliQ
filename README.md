@@ -5,6 +5,7 @@ Members:
 - el19001 - [@MichalisTsilimigkounakis](https://www.github.com/ntua-el19001)
 - el19096 -  [@PanagiotisStefanis](https://github.com/ntua-el19096)
 - el19848 - [@GeorgeSotiropoulos](https://github.com/ntua-el19848)
+- el18431 - Alexandros Tzanakakis
 
 ## Used Stack
 #### Database
