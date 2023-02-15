@@ -24,7 +24,7 @@ exports.doanswer = async (req, res) => {
 	    	},
 	    	attributes: ['qID'],
 		});
-	    if(question_belongs_questionnaire.qID!=req.params.questionID){
+	    if(question_belongs_questionnaire==null){
 	    	res.status(400).send({
 					message: "Can't enter question that doesn't belong to questionnaire"
 			});
@@ -39,7 +39,7 @@ exports.doanswer = async (req, res) => {
 	    	},
 	    	attributes: ['optID'],
 		});
-	    if(option_belongs_question.qID!=req.params.optID){
+	    if(option_belongs_question==null){
 	    	res.status(400).send({
 					message: "Can't enter option that doesn't belong to question"
 			});
