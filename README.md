@@ -6,6 +6,26 @@ Members:
 - el19096 -  [@PanagiotisStefanis](https://github.com/ntua-el19096)
 - el19848 - [@GeorgeSotiropoulos](https://github.com/ntua-el19848)
 
+##Used Stack
+#### Database
+  - MySQL
+  
+#### REST API
+  - Node.JS
+  - Express
+  - Sequelize
+  
+#### Web Server
+  - Node.Js
+  - Express
+  - Axios
+  - PUG (HTML Template Engine)
+
+#### CLI 
+  - Python
+  - Argparse
+  - Requests
+  
 ## Web Interface
 Questionnaire Landing Page![home](https://user-images.githubusercontent.com/76242811/218558771-d31e07ac-5eb2-44ba-9adc-e42ae9407549.png)
 Text Field Question![textfield](https://user-images.githubusercontent.com/76242811/218560590-a98680c2-c243-45c9-b167-adb2024c0247.png)
@@ -40,6 +60,14 @@ Statistics![statistics](https://user-images.githubusercontent.com/76242811/21856
 ```bash
   node app.js
 ```
+
+- For CLI usage:
+```bash
+  cd cli
+  pip3 install argparse requests colorama
+  ./se2220
+```
+  *Running the CLI interface without any arguments should give you a help message with the available arguments*
 
 ## JSON Object Questionnaire Input
 To import the questionnaire the JSON object has to obey to the following rules:
