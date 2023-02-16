@@ -3,7 +3,7 @@
 module.exports = {
     HOST: "localhost",
     USER: "root",
-    PASSWORD: "root",
+    PASSWORD: "rootroot",
     DB: "intelliQ",
     PORT: '3306',
     dialect: "mysql",
