@@ -265,7 +265,7 @@ const schema6 = {
                                     "type": "integer"
                                 },
                                 "Percentage":{
-                                    "type":"integer"
+                                    "type":"number"
                                 },
                                 "opttxt":{
                                     "type":"string"
@@ -298,65 +298,3 @@ const schema6 = {
 pm.test("Validate schema", () => {
 pm.response.to.have.jsonSchema(schema6);
 });
-
-//acceptable schema for Questionnaire
-const Questionnaire_schema = {
-    "type": "object",
-    "properties": {
-        "questionnaireID":{
-            "type": "string"
-        },
-        "questionnaireTitle":{
-            "type": "string"
-        },
-        "questions":{
-            "type": "array",
-            "minItems": 1,
-            "items": [{
-                type: "object",
-                "properties":{
-                    "qID":{
-                        "type":"string"
-                    },
-                    "qText":{
-                        "type":"string"
-                    },
-                    "options":{
-                        "type": "array",
-                        "minItems": 1,
-                        "items": [{
-                            type: "object",
-                            "properties":{
-                                "optID":{
-                                    "type":"string"
-                                },
-                                "optttxt":{
-                                    "type": "integer"
-                                },
-                                "nextqID":{
-                                    "type":"integer"
-                                }
-                            },
-                            "required": [
-                                "optID",
-                                "opttxt",
-                                "nextqID",
-                            ]
-                        }]
-                    }
-                },
-                "required": [
-                    "qID",
-                     "qtext",
-                     "options"
-                ]
-            }]
-        },
-    },
-    "required": [
-        "questionnaireID",
-        "questionnaireTitle",
-        "questions"
-    ]
-};
- 
