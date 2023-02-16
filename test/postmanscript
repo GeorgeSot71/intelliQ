@@ -265,7 +265,7 @@ const schema6 = {
                                     "type": "integer"
                                 },
                                 "Percentage":{
-                                    "type":"integer"
+                                    "type":"number"
                                 },
                                 "opttxt":{
                                     "type":"string"
@@ -299,64 +299,17 @@ pm.test("Validate schema", () => {
 pm.response.to.have.jsonSchema(schema6);
 });
 
-//acceptable schema for Questionnaire
-const Questionnaire_schema = {
-    "type": "object",
-    "properties": {
-        "questionnaireID":{
-            "type": "string"
-        },
-        "questionnaireTitle":{
-            "type": "string"
-        },
-        "questions":{
-            "type": "array",
-            "minItems": 1,
-            "items": [{
-                type: "object",
-                "properties":{
-                    "qID":{
-                        "type":"string"
-                    },
-                    "qText":{
-                        "type":"string"
-                    },
-                    "options":{
-                        "type": "array",
-                        "minItems": 1,
-                        "items": [{
-                            type: "object",
-                            "properties":{
-                                "optID":{
-                                    "type":"string"
-                                },
-                                "optttxt":{
-                                    "type": "integer"
-                                },
-                                "nextqID":{
-                                    "type":"integer"
-                                }
-                            },
-                            "required": [
-                                "optID",
-                                "opttxt",
-                                "nextqID",
-                            ]
-                        }]
-                    }
-                },
-                "required": [
-                    "qID",
-                     "qtext",
-                     "options"
-                ]
-            }]
-        },
-    },
-    "required": [
-        "questionnaireID",
-        "questionnaireTitle",
-        "questions"
-    ]
-};
- 
+
+//Run Order in Postman
+/*
+1) https://localhost:9103/intelliq_api/admin/resetall
+2) https://localhost:9103/intelliq_api/admin/healthcheck 
+3) https://localhost:9103/intelliq_api/admin/questionnaire_upd
+4) https://localhost:9103/intelliq_api/questionnaire/:questionnaireID
+5) https://localhost:9103/intelliq_api/question/:questionnaireID/:questionID
+6) https://localhost:9103/intelliq_api/doanswer/:questionnaireID/:questionID/:sessionID/:optionID
+7) https://localhost:9103/intelliq_api/getsessionanswers/:questionnaireID/:sessionID
+8) https://localhost:9103/intelliq_api/getquestionanswers/:questionnaireID/:questionID
+9) https://localhost:9103/intelliq_api/admin/getstatistics/:questionnaireID
+10)https://localhost:9103/intelliq_api/admin/resetq/:questionnaireID
+*/
