@@ -1,0 +1,641 @@
+openapi: 3.0.3
+info:
+  title: IntelliQ REST API
+  description: The REST API of the intelliQ questionnaire system.
+  version: 1.0.0
+servers:
+- url: https://localhost:9103/intelliq/
+paths:
+  /admin/healthcheck:
+    get:
+      description: Give acknowledgement for end-to-end connectivity with the database.
+        In success return a JSON object with status OK and in failure return a JSON
+        object with status FAILED.
+      responses:
+        200:
+          description: Working database connection
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  dbconnection:
+                    type: string
+        500:
+          description: Failed Database connection
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  dbconnection:
+                    type: string
+                  error:
+                    type: string
+  /admin/questionnaire_upd:
+    post:
+      description: Create a new questionnaire by providing a valid json object and
+        store it in database
+      requestBody:
+        description: The file containing the JSON to import to the database/system.
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                questionnaireID:
+                  type: string
+                questionnaireTitle:
+                  type: string
+                keywords:
+                  type: array
+                  items:
+                    type: string
+                questions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      qID:
+                        type: string
+                      qtext:
+                        type: string
+                      required:
+                        type: string
+                      type:
+                        type: string
+                      options:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            optID:
+                              type: string
+                            opttxt:
+                              type: string
+                            nextqID:
+                              type: string
+        required: true
+      responses:
+        200:
+          description: Successful questionnaire import
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  questionnaire_id:
+                    type: string
+        500:
+          description: Server Error importing questionnaire
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+  /admin/resetall:
+    post:
+      description: Endpoint that when called deletes everything from the database.
+      operationId: resetall
+      responses:
+        200:
+          description: Reset successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+  /admin/resetq/{questionnaireID}:
+    post:
+      description: Endpoint that implements the deletion of all the answers for a
+        questionnaire.
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        description: The questionnaire ID to reset
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK - Successfully reseted questionnaire
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+        404:
+          description: Could not find questionnaire
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+        500: 
+          description: Internal error when resetting questionnaire
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+  /admin/getstatistics/{questionnaireID}:
+    get:
+      description: Endpoint that when called returns the statistics for a questionnaire.
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        description: The questionnaire ID to query for statistics
+        schema:
+          type: string
+      responses:
+        200:
+          description: Questionnaire Statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  questionnaireID:
+                    type: string
+                  questionnaireTitle:
+                    type: string
+                  questions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        qID:
+                          type: string
+                        qText:
+                          type: string
+                        options:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              optID:
+                                type: string
+                              count:
+                                type: integer
+                              percentage:
+                                type: number
+                              opttxt:
+                                type: string
+                            
+        500:
+          description: Error extracting statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+  /doanswer/{questionnaireID}/{questionID}/{sessionID}/{optionID}:
+    post:
+      description: Endpoints that implements the function of answering a specific
+        (for a given questionnaireID, questionID, sessionID and optionID) question.
+        Query parameter (default Null) is used to submit the user string for open
+        text answers.
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The questionnaire ID to be answered
+      - name: questionID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The question ID to be answered
+      - name: sessionID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The session that answers the question
+      - name: optionID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The chosen option ID
+      - name: answerText
+        in: query
+        required: false
+        schema:
+          type: string
+        description: The answer text (for open answers)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                questionaireID:
+                  type: string
+                questionID:
+                  type: string
+                sessionID:
+                  type: string
+                optionID:
+                  type: string
+        required: false
+      responses:
+        200:
+          description: Successfully answered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessionID:
+                    type: string
+                  questionnaireID:
+                    type: string
+                  optID:
+                    type: string
+                  qID:
+                    type: string
+                  answertext:
+                    type: string
+        400:
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        500:
+          description: Internal Server Error - Could not answer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /getanswertext/{questionnaireID}/{sessionID}/{optID}:
+    get:
+      description: Endpoint that takes as a path parameter the questionnaireID, sessionID
+        and optID. Used from the web server to be able to send the review of an answered
+        questionnaire, after its submission.
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The Questionnaire ID
+      - name: sessionID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The session ID
+      - name: optID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The option ID
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: 
+            - json
+            - csv
+        description: Format option (JSON or CSV)
+      responses:
+        200:
+          description: Question answer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answertext:
+                    type: string
+        500:
+          description: Cannot find answer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+  /getquestionanswers/{questionnaireID}/{questionID}:
+    get:
+      description: Endpoint that on success return a JSON or CSV object containing all the answers for a questionnaire
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The questionnaire ID
+      - name: questionID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The question ID
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: 
+            - json
+            - csv
+        description: The format to output (JSON or CSV)
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  questionnaireID:
+                    type: string
+                  questionID:
+                    type: string
+                  answers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sessionID:
+                          type: string
+                        optID:
+                          type: string
+        404:
+          description: Question or questionnaire not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /getsessioanswers/{questionnaireID}/{sessionID}:
+    get:
+      description: Endpoint that returns the answers of a specific session for a questionnaire.
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The questionnaireID
+      - name: sessionID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The session ID
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: 
+            - json
+            - csv
+        description: The format of the output (JSON or CSV)
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  questionnaireID:
+                    type: string
+                  sessionID:
+                    type: string
+                  answers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        qID:
+                          type: string
+                        optID:
+                          type: string
+        404:
+          description: Session answers not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+        500:
+          description: Internal Server Error searching for session answers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+  /question/{questionnaireID}/{questionID}:
+    get:
+      description: Endpoint that return information about a question. Its ID, text,
+        the questionnaireID that it belongs to and its options (their IDs, text and
+        next question ID)
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The questionnaire ID
+      - name: questionID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The question ID
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+            - json
+            - csv
+        description: The output format
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  questionnaireID:
+                    type: string
+                  qID:
+                    type: string
+                  qText:
+                    type: string
+                  options:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        optID:
+                          type: string
+                        opttxt:
+                          type: string
+                        nextqID:
+                          type: string
+        404:
+          description: Question not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  reason:
+                    type: string
+  /questionnaire/{questionnaireID}:
+    get:
+      description: Endpoint that return a questionnaire object with its ID, title
+        and questions (questionID and question text).
+      parameters:
+      - name: questionnaireID
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The questionnaire ID
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+            - json
+            - csv
+        description: The output format
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  questionnaireID:
+                    type: string
+                  questionnaireTitle:
+                    type: string
+                  questions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        qID:
+                          type: string
+                        qText:
+                          type: string
+        400:
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messsasge:
+                    type: string
