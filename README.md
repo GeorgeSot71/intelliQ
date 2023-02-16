@@ -35,7 +35,9 @@ Statistics![statistics](https://user-images.githubusercontent.com/76242811/21856
   - Python
   - Argparse
   - Requests
-
+## HTTPS Certificate Trust
+This software supports only HTTPS encrypted connections both in api and webserver. At this stage because the certificate is Self-Signed to fill a
+questionnaire a client must trust the CA via the web browser which is in /cert/Soft-Eng22-20.crt
 ## Deployment
 #### To install
 - MySQL
