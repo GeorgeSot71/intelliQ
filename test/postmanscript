@@ -298,3 +298,18 @@ const schema6 = {
 pm.test("Validate schema", () => {
 pm.response.to.have.jsonSchema(schema6);
 });
+
+
+//Run Order in Postman
+/*
+1) https://localhost:9103/intelliq_api/admin/resetall
+2) https://localhost:9103/intelliq_api/admin/healthcheck 
+3) https://localhost:9103/intelliq_api/admin/questionnaire_upd
+4) https://localhost:9103/intelliq_api/questionnaire/:questionnaireID
+5) https://localhost:9103/intelliq_api/question/:questionnaireID/:questionID
+6) https://localhost:9103/intelliq_api/doanswer/:questionnaireID/:questionID/:sessionID/:optionID
+7) https://localhost:9103/intelliq_api/getsessionanswers/:questionnaireID/:sessionID
+8) https://localhost:9103/intelliq_api/getquestionanswers/:questionnaireID/:questionID
+9) https://localhost:9103/intelliq_api/admin/getstatistics/:questionnaireID
+10)https://localhost:9103/intelliq_api/admin/resetq/:questionnaireID
+*/
