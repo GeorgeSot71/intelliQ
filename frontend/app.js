@@ -178,6 +178,10 @@ app.get('/intelliq/start/:questionnaireID', (req, res) =>{
 // route called by onclick.js (client side javascript) to load the afterSubmit page
 // that is either success (loads overview page with answers) or failed and loads failed page
 app.get('/intelliq/afterSubmit/:questionnaireID/:sessionid', async (req, res) =>{
+	if(req.params.sessionid==-1) {
+		res.render('afterSubmit.pug', {status: req.query.status} );
+		return;
+	}
 	try{
 		// call axios to get session answers
 		const getsessionanswers = await axios.get('https://'+api_domain+':9103/intelliq_api/getsessionanswers/'+req.params.questionnaireID+'/'+req.params.sessionid+'', {
@@ -273,7 +277,7 @@ app.post('/intelliq/addanswers/:questionnaireID', async(req, res) =>{
 			// generate sessionID (there is no conflict in sessionID's as each client send only 1 post request at the end of the questionnaire
 			// and enters only once in here), the only case of sessionID conflict is if two random 4 digit strings are equal 
 			// (very little chance... 70+ characters gives probability of 1/(70^4) at the second generated sessionID)
-			session_id = Math.random().toString(36).substring(2,6);
+			const session_id = Math.random().toString(36).substring(2,6);
 
 			// iterate through answers
 			for (i in req.body.answers) {
@@ -297,13 +301,14 @@ app.post('/intelliq/addanswers/:questionnaireID', async(req, res) =>{
 					});
 				}
 			}
-			res.status(200).json( {sessionid: session_id,} );
+			res.status(200).json( {sessionid: session_id} );
 		}
 		catch(error){
 			console.log(error.message);
 			res.status(500).json({
 				status: "Failed",
-				reason: error.message,  
+				reason: error.message,
+				sessionid: -1
 			});
 			return;
 		}

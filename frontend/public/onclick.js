@@ -90,10 +90,12 @@ async function post_to_server() {
     // if submiting the answers to db was successful load pug with success message and an
     // overview of the answers you submited :)
     if(response_from_addanswers.status==200) {
+      window.sessionStorage.clear();
       location.href = "https://"+webserver_domain+"/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=success"
     }
     // if submiting the answers to db was unsuccessful load pug with failed message :(
     else {
+      window.sessionStorage.clear();
       location.href = "https://"+webserver_domain+"/intelliq/afterSubmit/"+questionnaireID+"/"+data.sessionid+"?status=failed"
     }
     

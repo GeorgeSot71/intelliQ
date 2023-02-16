@@ -25,7 +25,7 @@ exports.doanswer = async (req, res) => {
 	    	attributes: ['qID'],
 		});
 	    if(question_belongs_questionnaire==null){
-	    	res.status(400).send({
+			res.status(400).send({
 					message: "Can't enter question that doesn't belong to questionnaire"
 			});
 			return;
