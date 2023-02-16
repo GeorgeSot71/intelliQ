@@ -48,7 +48,7 @@ exports.delete = (req, res) => {
       where: { questionnaireID: id }
     })
       .then(num => {
-        if (num == 1) {
+        if (num >= 1) {
           res.status(200).json({
             status: "OK",
           });

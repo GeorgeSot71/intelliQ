@@ -28,6 +28,7 @@ parser.add_argument('--question_id')
 parser.add_argument('--session_id')
 parser.add_argument('--option_id')
 parser.add_argument('--format', choices=['csv', 'json'])
+parser.add_argument('--answertext')
 
 args = parser.parse_args()
 
@@ -61,7 +62,7 @@ match args.scope:
 		if(args.questionnaire_id==None or args.question_id==None or args.session_id==None or args.option_id==None):
 			print("Please specify a questionnaire, question, session and option ID.")
 		else:
-			doanswer(args.questionnaire_id, args.question_id, args.session_id, args.option_id)
+			doanswer(args.questionnaire_id, args.question_id, args.session_id, args.option_id, args.answertext)
 	case "getsessionanswers":
 		if(args.questionnaire_id==None or args.session_id==None):
 			print("Please specify a questionnaire and a session ID.")

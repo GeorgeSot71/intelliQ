@@ -44,12 +44,18 @@ def question(questionnaire_id, question_id, format):
 		print("Got an unexpteced respone code, dumping response\n"+str(response))
 	exit()
 
-def doanswer(questionnaire_id, question_id, session_id, option_id):
-	
-	response = api_request('POST',base_url+"doanswer/"+questionnaire_id+"/"+question_id+"/"+session_id+"/"+option_id)
-	
+def doanswer(questionnaire_id, question_id, session_id, option_id, answertext):
+	if(option_id.endswith("TXT")):
+		if(answertext==None):
+			print("Cannot answer an open text question without an input string")
+			exit()
+		else:
+			response = api_request('POST',base_url+"doanswer/"+questionnaire_id+"/"+question_id+"/"+session_id+"/"+option_id+"?answertext="+answertext)
+	else:
+		response = api_request('POST',base_url+"doanswer/"+questionnaire_id+"/"+question_id+"/"+session_id+"/"+option_id)
+		
 	if(response.status_code == 200):
-		print("Successfully answered\nQuestionnaire_ID: "+questionnaire_id+"\nQuestion_ID: "+question_id+"\nSession_ID: "+session_id+"\nOption_ID"+option_id)
+		print("Successfully answered\nQuestionnaire_ID: "+questionnaire_id+"\nQuestion_ID: "+question_id+"\nSession_ID: "+session_id+"\nOption_ID: "+option_id)
 	elif(response.status_code in {400,404,500}):
 		print(response.json()["message"])
 	else:
