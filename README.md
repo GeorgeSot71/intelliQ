@@ -1,7 +1,13 @@
 # Software Engineering Project 2022-2023
 intelliQ Questionnaire Software
 ## SoftEng-2022-20
-
+#### The File Structure of our repo is the following:
+- /vpp --> Documentation of the Project (Visual Paradigm, Software Requirments Specification pdf, openAPI 3.0 documentation yaml)
+- /api-backend --> REST API Server
+- /test --> Test Scripts (Postman, CLI Functional Testing)
+- /frontent --> Web Server
+- /cli --> CLI Python Code
+- /data --> JSON Test questionnaires
 ## Contributors
 Members: 
 - el19001 - [@MichalisTsilimigkounakis](https://www.github.com/ntua-el19001)
